@@ -1,0 +1,175 @@
+<div align="center">
+
+# Awesome SuperSONIC
+
+### 从动作跟踪到意图感知的全身控制
+
+[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Report v0](https://img.shields.io/badge/Report-v0-294D73?style=flat-square)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) [![Related projects](https://img.shields.io/badge/Related_projects-15-147368?style=flat-square)](#projects)
+
+追踪 NVIDIA SuperSONIC 在人形机器人领域的社区复现、对照实验与开源基线。
+
+[English](README.md) · 简体中文
+
+[论文](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) · [官网](https://nvlabs.github.io/SuperSONIC/) · [交互演示](https://nvlabs.github.io/SuperSONIC/?run=parkingdeck#view-interactive) · [社区复现](#repro) · [项目索引](#projects) · [论文结果](#results) · [提交项目](#contribute)
+
+</div>
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://research.nvidia.com/labs/gear/supersonic/videos/web/ego-nav-e6e7315173bf6306.mp4"><img src="assets/official/ego-nav.gif" width="100%" alt="Unitree G1 · 目标导航"></a><br><b>目标导航</b></td>
+    <td width="33%" align="center"><a href="https://research.nvidia.com/labs/gear/supersonic/videos/web/ego-terrain-628f37cb5c2ed3c3.mp4"><img src="assets/official/ego-terrain.gif" width="100%" alt="Unitree G1 · 楼梯通行"></a><br><b>楼梯通行</b></td>
+    <td width="33%" align="center"><a href="https://research.nvidia.com/labs/gear/supersonic/videos/web/ego-door-e37046df32e8a934.mp4"><img src="assets/official/ego-door.gif" width="100%" alt="Unitree G1 · 抽屉操作"></a><br><b>抽屉操作</b></td>
+  </tr>
+</table>
+
+<p align="center"><sub>Unitree G1 · 演示片段来自 <a href="https://nvlabs.github.io/SuperSONIC/#system-1">NVIDIA SuperSONIC</a> · 点击动图观看完整视频 · <a href="https://github.com/LambdaHumanoid">LambdaHumanoid</a> 独立整理</sub></p>
+
+## Intention Token 给全身控制带来了什么？
+
+看上方拉抽屉的演示。G1 伸手时要调整重心，拉开抽屉时，手还得沿着把手的轨迹移动。SuperSONIC 的全身控制器（System 0）用两种互补的信号来协调这些动作。
+
+- **64D Motion Token（运动）** · 描述全身怎么动，包括躯干、双腿和手臂如何配合。
+- **32D Intention Token（意图）** · 描述动作要达到的物理目标，可编码夹爪开合状态、双手的目标轨迹，或身体各连杆在不同时刻的目标位置。
+
+<p align="center">
+  <a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=21"><img src="assets/figures/controller.png" alt="System 0 将运动、意图和本体感觉解码为身体关节目标" width="100%"></a><br>
+  <sub><a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=21">NVIDIA · 图 20</a> · 两个蓝色的 32 维向量组成 64 维运动 token，绿色向量是 32 维意图 token。</sub>
+</p>
+
+手部轨迹有多重要？在 102 段拉抽屉动作的**控制器仿真测试**中，研究团队移除手部目标轨迹后，成功率从 **94.1% 降至 52.0%**。训练这项任务时，控制器始终能获得手部轨迹。[Token 定义（§4.2）](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=22) · [动作维度（第 27 页）](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=27) · [消融实验（表 3）](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=38)
+
+> **2026 年 12 月 19 日** · NVIDIA 已发布[技术报告](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf)和演示。[官网](https://nvlabs.github.io/SuperSONIC/)代码入口仍标为 *Coming soon*，页面暂未提供 SuperSONIC 官方权重链接。
+
+<a id="paper"></a>
+
+## 原始论文与方法
+
+**[SuperSONIC: Scaling and Unifying Perceptive Skills for Humanoid Loco-manipulation](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf)**  
+Zhengyi Luo, Jinhyung Park, Fernando Castañeda, Chenran Li, Qingwei Ben, Ye Yuan et al. · NVIDIA · 2026-12-18
+
+同一个画面中的点，既可以是机器人要走到的位置，也可以是它要拉开的抽屉把手。SuperSONIC 用语言指令区分这两种意图，再把导航、上下楼和操作转换成全身控制指令。
+
+<p align="center">
+  <a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=37"><img src="assets/figures/skill-loop.png" alt="机器人拿起遥控器，绕过沙发，前往茶几" width="100%"></a><br>
+  <sub><a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=37">NVIDIA · 图 32</a> · 把遥控器送到茶几上时，System 2 先选定沙发旁的途经点，System 1 和 0 配合执行。</sub>
+</p>
+
+| 层级 | 输入与输出 | 原文 |
+| --- | --- | --- |
+| **System 2** | 长程任务中，智能体选择下一项技能并指定目标。 | [§6](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=36) |
+| **System 1** | 感知策略根据目标和观测，预测运动 token、意图 token 和夹爪开度。 | [§5](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=25) |
+| **System 0** | 全身控制器融合两类 token 和本体感觉，以 50 Hz 更新 29 个关节的目标位置。 | [§4](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=20) |
+
+<a id="repro"></a>
+
+## 社区复现
+
+**暂未找到可核实的直接复现。** 独立项目只要指明要复现的 SuperSONIC 实验，公开实现并给出结果，就可以收录。单模块复现和负结果同样欢迎。
+
+### 三个值得先复现的实验
+
+| 研究问题 | 对照设计 | 报告指标 |
+| --- | --- | --- |
+| [更换控制器后能否复用旧示范？](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=61) | 固定目标控制器和物体，比较直接重编码与重新拟合运动 token。 | 分控制器报告抓取成功率、物体数和重试次数。 |
+| [后训练能否减少碰撞？](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=39) | 在相同门洞和坡道上比较 GRPO 前后表现，单列训练中见过的场景。 | 发生严重碰撞的回合占比、轻微接触次数和停顿次数。 |
+| [跟踪误差会掩盖摔倒吗？](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=37) | 使用相同的 LAFAN1 片段，单列摔倒，另算完成片段的姿态误差。 | 完成率和局部关节位置误差 MPJPE-L（毫米）。 |
+
+<p align="center">
+  <a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=32"><img src="assets/figures/retokenization.png" alt="仿真回放中，直接重编码和重新拟合运动 token 的轨迹对照" width="100%"></a><br>
+  <sub><a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=32">NVIDIA · 图 28</a> · 蓝线和绿线分别表示源控制器和目标控制器下的骨盆轨迹。重新拟合运动 token 后，两条轨迹更接近。</sub>
+</p>
+
+**为什么要分别测试两个控制器？** [表 11](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=61) 给出了 30 件物体的抓取结果。直接重编码时成功率为 63.3%，分别拟合运动 token 后，两个目标控制器达到 86.7% 和 96.7%。表中只给了一组直接重编码结果。若能在两个控制器上分别做配对实验，就更容易判断[重新拟合 token](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=31) 的贡献。
+
+<a id="projects"></a>
+
+## 相关开源项目（15）
+
+[感知与运动 token](#perception) · [示范数据与移动操作](#manipulation) · [仿真与评测](#evaluation) · [本体适配与部署](#hardware)
+
+以下项目使用或扩展了前代 [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl)，可用于搭建局部实验，均未计入 SuperSONIC 直接复现。点击项目名下的短提交号可查看对应版本的源码。我们已核对项目公开材料，尚未独立复现实验。
+
+<a id="perception"></a>
+
+### 感知与运动 token
+
+| 项目 | 方向 | 复现实验切入点 |
+| --- | --- | --- |
+| [**Perceptive SONIC**](https://github.com/perceptive-sonic/Perceptive-SONIC)<br>[`a109ea3`](https://github.com/perceptive-sonic/Perceptive-SONIC/tree/a109ea3e78a2a226b6865d6c43da7b9cfa8c5312/policy) | 地形适应 · G1 | 冻结跟踪器，学习关节残差。比较使用高度扫描的教师策略和使用深度图的学生策略。 |
+| [**Depth Dodge**](https://github.com/nepyope/g1_sim_to_real)<br>[`0df547b`](https://github.com/nepyope/g1_sim_to_real/tree/0df547b86578dcc8633f490784a14033f0189690/training) | 视觉反应 · G1 | 用头部深度图训练时序适配器，测试躲球反应。仓库未提供最后一轮训练的检查点。 |
+| [**LeSONIC**](https://github.com/vitorcen/LeSONIC)<br>[`1e83de8`](https://github.com/vitorcen/LeSONIC/tree/1e83de8d9d0855d14bff0d475062cbb82ada494d/scripts) | 动作生成 · G1 | 从文本指令追踪到 GR00T 输出的 SONIC 运动 token，适合核对解码器接口。 |
+
+<a id="manipulation"></a>
+
+### 示范数据与移动操作
+
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="https://raw.githubusercontent.com/LambdaHumanoid/openlambda/297b88604e1da8e96e39cb4275948c64db4118aa/docs/assets/lambda-teaser.png"><img src="https://raw.githubusercontent.com/LambdaHumanoid/openlambda/297b88604e1da8e96e39cb4275948c64db4118aa/docs/assets/lambda-teaser.png" alt="OpenLambda (λ₀) · 从人类示范到机器人动作" width="100%"></a><br><b><a href="https://github.com/LambdaHumanoid/openlambda">OpenLambda (λ₀)</a></b><br><sub>从人类示范到机器人动作</sub></td>
+    <td width="50%" align="center"><a href="https://raw.githubusercontent.com/physical-superintelligence-lab/Psi0/1911966ae832aede2bd6049e30e466edc1f27c84/assets/media/teaser.jpg"><img src="https://raw.githubusercontent.com/physical-superintelligence-lab/Psi0/1911966ae832aede2bd6049e30e466edc1f27c84/assets/media/teaser.jpg" alt="Psi0 (Ψ₀) · G1 真机全身操作" width="100%"></a><br><b><a href="https://github.com/physical-superintelligence-lab/Psi0">Psi0 (Ψ₀)</a></b><br><sub>G1 真机全身操作</sub></td>
+  </tr>
+</table>
+
+| 项目 | 方向 | 复现实验切入点 |
+| --- | --- | --- |
+| [**OpenLambda (λ₀)**](https://github.com/LambdaHumanoid/openlambda)<br>[`297b886`](https://github.com/LambdaHumanoid/openlambda/tree/297b88604e1da8e96e39cb4275948c64db4118aa/src/openlambda) | 第一视角示范与 VLA | 从第一视角人类示范的训练流程入手，查看策略如何预测 SONIC 全身运动 token 和手部指令。 |
+| [**Psi0 (Ψ₀)**](https://github.com/physical-superintelligence-lab/Psi0)<br>[`1911966`](https://github.com/physical-superintelligence-lab/Psi0/tree/1911966ae832aede2bd6049e30e466edc1f27c84/real/SONIC) | 全身 VLA 与真机部署 | 从遥操作采集到真机部署，查看 Ψ₀ 如何通过 SONIC 协调 G1 的全身动作和 Dex1 夹爪。 |
+| [**EgoHumanoid-V2**](https://github.com/OpenDriveLab/EgoHumanoid-V2)<br>[`643b4f2`](https://github.com/OpenDriveLab/EgoHumanoid-V2/tree/643b4f2166e7e7e4a8a8e37a239a064b834159e7/model_training) | 人类示范迁移 | 查看 π₀.₅ 如何用对齐后的人类示范学习运动 token 和 Revo2 手部指令。 |
+| [**OMEGA-0**](https://github.com/gentlefress/OMEGA-0)<br>[`8530b91`](https://github.com/gentlefress/OMEGA-0/tree/8530b91021f756a073a609d12f103008acbf6718/src) | 行走与操作协同 | 查看视觉、语言和本体感觉如何映射到隐空间动作，让机器人边走边操作。 |
+| [**Zeta0**](https://github.com/chenyizhi123/Zeta0)<br>[`4c85e91`](https://github.com/chenyizhi123/Zeta0/tree/4c85e917584f9906e40afae916d320c0e479c60c/real) | 真机 · G1 + Revo2 | 沿着场景与身体状态预测，查看真机部署时如何把动作序列发给双手和身体。 |
+| [**EgoAlign**](https://github.com/LambdaHumanoid/EgoAlign)<br>[`ea459eb`](https://github.com/LambdaHumanoid/EgoAlign/tree/ea459ebcdf2ea068a886267ab5942c999c6a156b/egoalign) | 动作重定向 | 在控制器闭环中回放第一视角示范，观察优化前后双手的对齐误差。 |
+
+<a id="evaluation"></a>
+
+### 仿真与评测
+
+| 项目 | 方向 | 复现实验切入点 |
+| --- | --- | --- |
+| [**SIMPLE**](https://github.com/physical-superintelligence-lab/SIMPLE)<br>[`a5d08b3`](https://github.com/physical-superintelligence-lab/SIMPLE/tree/a5d08b3e65be777e7c11a78bc2476ddfd952eb23/examples) | 仿真搬运 | 从 Psi-0 搬箱任务入手，分别运行策略服务和仿真客户端。 |
+| [**HumanoidDojo**](https://github.com/HumanoidDojo/HumanoidDojo-Benchmark)<br>[`4ff6e0e`](https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/tree/4ff6e0e9dda2a20cf4fe0cf493621d03de362947/benchmark) | 闭环评测 | 在统一接口下比较不同策略在随机场景中的表现，记录场景种子。 |
+
+<a id="hardware"></a>
+
+### 本体适配与部署
+
+| 项目 | 方向 | 复现实验切入点 |
+| --- | --- | --- |
+| [**SONIC-K1**](https://github.com/Kyk0/sonic-k1)<br>[`c586416`](https://github.com/Kyk0/sonic-k1/tree/c5864160ed476b2d72be88a53c9be02b19fbed9c/gear_sonic) | Booster K1 | 在小型本体上从头训练跟踪器，对照重定向参考动作和实际执行轨迹。 |
+| [**SONIC for A3**](https://github.com/AgibotTech/sonic_for_a3)<br>[`0311d71`](https://github.com/AgibotTech/sonic_for_a3/tree/0311d712e3d6febbafd58dcb8b09417e4b2a3bb1/checkpoints) | 智元 A3 | 对照作者的真机遥操作演示，核对不同格式的策略权重与部署条件。 |
+| [**SONIC-X2**](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2)<br>[`29066c7`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65/docs/x2) | 智元 X2 | 对照同一控制器在 MuJoCo 和实机上的部署流程。 |
+| [**OnboardMimic**](https://github.com/LambdaHumanoid/OnboardMimic)<br>[`426e3cc`](https://github.com/LambdaHumanoid/OnboardMimic/tree/426e3ccfbbaf5220a1ef4f557a58e54cc3b70259/onboardmimic) | G1 · Jetson | 查看板载推理、PICO 遥操作与录制流程，区分控制延迟和网络延迟。 |
+
+OpenLambda、EgoAlign 和 OnboardMimic 由本索引的维护方 LambdaHumanoid 开发。
+
+<a id="results"></a>
+
+## 论文结果与评测口径
+
+以下数值均来自 NVIDIA 技术报告。复现时，先核对每项任务的成功判据。
+
+<p align="center">
+  <a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=41"><img src="assets/figures/real-world.png" alt="G1 在多种环境中抓取物体、绕过障碍并上下台阶" width="100%"></a><br>
+  <sub><a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=41">NVIDIA · 图 35</a> · 从左到右，同一策略分别完成物体操作、导航和复杂地形通行。</sub>
+</p>
+
+| 任务 | 论文结果 | 评测口径 | 来源 |
+| --- | --- | --- | --- |
+| 动作跟踪 | 88.2% · 28.4 mm | 823 个 LAFAN1 片段，每段至多 10 秒。MPJPE-L 仅计算成功轨迹。 | [表 2](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=37) |
+| 仿真导航 | 99.12% → 99.95% | GRPO 前后各 2,048 回合。109 个场景中有 78 个也用于后训练。 | [表 4](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=39) |
+| 真机抓取 | 桌面 94% · 地面 78% | 每项 100 次试验。首试失败后最多允许两次自主重试。 | [表 7](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=42) |
+| 实地楼梯 | 171/176 · 97.2% | 上楼 89/92，下楼 82/84。一次走完整段楼梯才算成功。 | [表 9](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=43) |
+
+<a id="contribute"></a>
+
+## 提交复现
+
+欢迎提交 Issue 或 PR。请附上论文节号或表号、代码提交链接、运行命令、机器人或仿真器配置，以及包含试验总次数的结果。请说明替代了哪些数据或权重。仅有视频时，请附原始录像并注明人工干预情况，我们会单独标为演示。
+
+`论文表号 / 对照条件 / 代码版本 / 硬件 / 成功数与总次数 / 重试上限 / 失败案例`
+
+### 延伸阅读
+
+- [GEAR-SONIC](https://nvlabs.github.io/GEAR-SONIC/) · 前代全身运动跟踪控制器及其动作表示。
+- [SuperMimic](https://github.com/HybridRobotics/SuperMimic) · 通过可微世界模型训练跟踪器的另一条路线。
+
+**致谢** · 项目分类参考 [Awesome SuperMimic](https://github.com/miao-org/awesome-supermimic)，复现实验的核查方式借鉴 [Open Solved JEPA](https://github.com/vanwayplus/open_solved_jepa)。研究中请引用[原始技术报告](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf)和实际使用的项目。

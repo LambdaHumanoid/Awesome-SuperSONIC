@@ -1,0 +1,175 @@
+<div align="center">
+
+# Awesome SuperSONIC
+
+### From Motion Tracking to Intention-Aware Whole-Body Control
+
+[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Report v0](https://img.shields.io/badge/Report-v0-294D73?style=flat-square)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) [![Related projects](https://img.shields.io/badge/Related_projects-15-147368?style=flat-square)](#projects)
+
+Community reproductions, experiments and open baselines for NVIDIA SuperSONIC on humanoid robots.
+
+English · [简体中文](README_zh-CN.md)
+
+[Paper](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) · [Project](https://nvlabs.github.io/SuperSONIC/) · [Interactive demo](https://nvlabs.github.io/SuperSONIC/?run=parkingdeck#view-interactive) · [Reproductions](#repro) · [Projects](#projects) · [Results](#results) · [Submit work](#contribute)
+
+</div>
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://research.nvidia.com/labs/gear/supersonic/videos/web/ego-nav-e6e7315173bf6306.mp4"><img src="assets/official/ego-nav.gif" width="100%" alt="Unitree G1 · Navigation"></a><br><b>Navigation</b></td>
+    <td width="33%" align="center"><a href="https://research.nvidia.com/labs/gear/supersonic/videos/web/ego-terrain-628f37cb5c2ed3c3.mp4"><img src="assets/official/ego-terrain.gif" width="100%" alt="Unitree G1 · Stair climbing"></a><br><b>Stair climbing</b></td>
+    <td width="33%" align="center"><a href="https://research.nvidia.com/labs/gear/supersonic/videos/web/ego-door-e37046df32e8a934.mp4"><img src="assets/official/ego-door.gif" width="100%" alt="Unitree G1 · Drawer manipulation"></a><br><b>Drawer manipulation</b></td>
+  </tr>
+</table>
+
+<p align="center"><sub>Unitree G1 · Clips from <a href="https://nvlabs.github.io/SuperSONIC/#system-1">NVIDIA SuperSONIC</a> · Click a GIF for the full video · Independent index by <a href="https://github.com/LambdaHumanoid">LambdaHumanoid</a></sub></p>
+
+## What does the Intention Token add?
+
+Watch the drawer demo above. The G1 shifts its weight as it reaches forward, then keeps its hand on the handle as the drawer slides out. SuperSONIC gives its whole-body controller (System 0) two complementary signals.
+
+- **64D Motion Token** · Encodes how the whole body moves, including the coordinated motion of the torso, legs and arms.
+- **32D Intention Token** · Encodes physical targets for that motion. It can specify gripper states, the paths of the hands or the target positions of body links over time.
+
+<p align="center">
+  <a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=21"><img src="assets/figures/controller.png" alt="System 0 decodes motion, intention and proprioception into body joint targets" width="100%"></a><br>
+  <sub><a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=21">NVIDIA · Fig. 20</a> · Two blue vectors form the 64D motion token. The green vector carries 32D of intention.</sub>
+</p>
+
+What difference do hand trajectories make? In a **simulated controller test** on 102 drawer-opening clips, success fell from **94.1% to 52.0%** when the authors withheld the hand trajectories. The controller had always received them during drawer training. [Token definitions (§4.2)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=22) · [Action dimensions (p. 27)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=27) · [Ablation (Table 3)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=38)
+
+> **19 Dec 2026** · NVIDIA has published the [technical report](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) and demos. The [project page](https://nvlabs.github.io/SuperSONIC/) lists code as *Coming soon*. We found no official SuperSONIC checkpoint linked there.
+
+<a id="paper"></a>
+
+## Original SuperSONIC
+
+**[SuperSONIC: Scaling and Unifying Perceptive Skills for Humanoid Loco-manipulation](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf)**  
+Zhengyi Luo, Jinhyung Park, Fernando Castañeda, Chenran Li, Qingwei Ben, Ye Yuan et al. · NVIDIA · 2026-12-18
+
+How can one humanoid walk to a cabinet, open it and carry an object upstairs? In SuperSONIC, a point in the camera image can mean a destination or a handle. The language instruction tells the robot what to do with that point.
+
+<p align="center">
+  <a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=37"><img src="assets/figures/skill-loop.png" alt="A robot carries a remote past a sofa on its way to a coffee table" width="100%"></a><br>
+  <sub><a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=37">NVIDIA · Fig. 32</a> · To deliver the remote, System 2 selects a waypoint beside the sofa. Systems 1 and 0 guide the robot there.</sub>
+</p>
+
+| Layer | What passes between layers | Report |
+| --- | --- | --- |
+| **System 2** | For long tasks, an agent selects the next skill and specifies its goal. | [§6](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=36) |
+| **System 1** | The perceptive policy predicts motion tokens, intention tokens and gripper widths from goals and observations. | [§5](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=25) |
+| **System 0** | The controller combines both tokens with proprioception to update 29 joint targets at 50 Hz. | [§4](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=20) |
+
+<a id="repro"></a>
+
+## Community reproductions
+
+**No direct reproduction verified yet.** We count an independent project here when its authors identify a specific SuperSONIC experiment, publish their implementation and show a result. Partial replications and negative results are welcome.
+
+### Three experiments worth reproducing
+
+| Question | Controlled comparison | What to report |
+| --- | --- | --- |
+| [Can a new controller reuse old demonstrations?](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=61) | Hold the target controller and objects fixed. Compare direct re-encoding against fitted motion tokens. | Pickup success per controller, object count and retries. |
+| [Does post-training reduce contact?](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=39) | Replay identical doorway and ramp routes before and after GRPO. Separate scenes seen during training. | Major collisions per run, minor contacts and pauses. |
+| [Does tracking error hide falls?](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=37) | Use the same LAFAN1 segments. Report falls separately from pose error on completed clips. | Completion rate and local MPJPE in mm. |
+
+<p align="center">
+  <a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=32"><img src="assets/figures/retokenization.png" alt="Direct re-encoding and fitted motion tokens compared in simulated replay" width="100%"></a><br>
+  <sub><a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=32">NVIDIA · Fig. 28</a> · The blue and green curves trace the pelvis under the source and target controllers. Fitting the tokens brings the two paths closer.</sub>
+</p>
+
+**Why test each controller separately?** [Table 11](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=61) reports 63.3% pickup success on a 30-object subset with direct re-encoding and 86.7% or 96.7% with fitted tokens on two target controllers. The table gives only one direct baseline. Paired runs on each controller would isolate the effect of [retokenization](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=31).
+
+<a id="projects"></a>
+
+## Related open projects (15)
+
+[Perception](#perception) · [Loco-manipulation](#manipulation) · [Evaluation](#evaluation) · [Robot ports](#hardware)
+
+These projects use or extend the earlier [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) stack. They provide starting points for individual experiments. The short commit ID under each project links to the code we inspected. We inspected the repositories but have not run these experiments.
+
+<a id="perception"></a>
+
+### Perception and motion tokens
+
+| Project | Focus | What to inspect |
+| --- | --- | --- |
+| [**Perceptive SONIC**](https://github.com/perceptive-sonic/Perceptive-SONIC)<br>[`a109ea3`](https://github.com/perceptive-sonic/Perceptive-SONIC/tree/a109ea3e78a2a226b6865d6c43da7b9cfa8c5312/policy) | Terrain • G1 | Learn a residual on top of a frozen tracker. Compare a height-scan teacher with its depth student. |
+| [**Depth Dodge**](https://github.com/nepyope/g1_sim_to_real)<br>[`0df547b`](https://github.com/nepyope/g1_sim_to_real/tree/0df547b86578dcc8633f490784a14033f0189690/training) | Visual reaction • G1 | Test how a temporal adapter turns head-camera depth into a dodge. The final training checkpoint is missing. |
+| [**LeSONIC**](https://github.com/vitorcen/LeSONIC)<br>[`1e83de8`](https://github.com/vitorcen/LeSONIC/tree/1e83de8d9d0855d14bff0d475062cbb82ada494d/scripts) | Token prediction • G1 | Trace a text prompt through GR00T to SONIC motion tokens. Useful for checking the decoder interface. |
+
+<a id="manipulation"></a>
+
+### Demonstrations and loco-manipulation
+
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="https://raw.githubusercontent.com/LambdaHumanoid/openlambda/297b88604e1da8e96e39cb4275948c64db4118aa/docs/assets/lambda-teaser.png"><img src="https://raw.githubusercontent.com/LambdaHumanoid/openlambda/297b88604e1da8e96e39cb4275948c64db4118aa/docs/assets/lambda-teaser.png" alt="OpenLambda (λ₀) · From human demonstrations to robot actions" width="100%"></a><br><b><a href="https://github.com/LambdaHumanoid/openlambda">OpenLambda (λ₀)</a></b><br><sub>From human demonstrations to robot actions</sub></td>
+    <td width="50%" align="center"><a href="https://raw.githubusercontent.com/physical-superintelligence-lab/Psi0/1911966ae832aede2bd6049e30e466edc1f27c84/assets/media/teaser.jpg"><img src="https://raw.githubusercontent.com/physical-superintelligence-lab/Psi0/1911966ae832aede2bd6049e30e466edc1f27c84/assets/media/teaser.jpg" alt="Psi0 (Ψ₀) · Whole-body manipulation on the G1" width="100%"></a><br><b><a href="https://github.com/physical-superintelligence-lab/Psi0">Psi0 (Ψ₀)</a></b><br><sub>Whole-body manipulation on the G1</sub></td>
+  </tr>
+</table>
+
+| Project | Focus | What to inspect |
+| --- | --- | --- |
+| [**OpenLambda (λ₀)**](https://github.com/LambdaHumanoid/openlambda)<br>[`297b886`](https://github.com/LambdaHumanoid/openlambda/tree/297b88604e1da8e96e39cb4275948c64db4118aa/src/openlambda) | Egocentric data • VLA | Follow training on egocentric human demonstrations, then trace how the policy predicts SONIC motion tokens and hand commands. |
+| [**Psi0 (Ψ₀)**](https://github.com/physical-superintelligence-lab/Psi0)<br>[`1911966`](https://github.com/physical-superintelligence-lab/Psi0/tree/1911966ae832aede2bd6049e30e466edc1f27c84/real/SONIC) | Whole-body VLA • G1 | Trace the pipeline from teleoperation data collection to real-world deployment. Inspect how Ψ₀ coordinates SONIC body control with Dex1 grippers on the G1. |
+| [**EgoHumanoid-V2**](https://github.com/OpenDriveLab/EgoHumanoid-V2)<br>[`643b4f2`](https://github.com/OpenDriveLab/EgoHumanoid-V2/tree/643b4f2166e7e7e4a8a8e37a239a064b834159e7/model_training) | Human video → action | Inspect how π₀.₅ learns motion tokens and Revo2 hand commands from aligned human demonstrations. |
+| [**OMEGA-0**](https://github.com/gentlefress/OMEGA-0)<br>[`8530b91`](https://github.com/gentlefress/OMEGA-0/tree/8530b91021f756a073a609d12f103008acbf6718/src) | Concurrent control | Trace how vision, language and proprioception produce latent actions for walking while handling an object. |
+| [**Zeta0**](https://github.com/chenyizhi123/Zeta0)<br>[`4c85e91`](https://github.com/chenyizhi123/Zeta0/tree/4c85e917584f9906e40afae916d320c0e479c60c/real) | Real G1 • Revo2 | Follow scene and body prediction into a real G1 rollout. Check how action chunks reach the hands and body. |
+| [**EgoAlign**](https://github.com/LambdaHumanoid/EgoAlign)<br>[`ea459eb`](https://github.com/LambdaHumanoid/EgoAlign/tree/ea459ebcdf2ea068a886267ab5942c999c6a156b/egoalign) | Motion retargeting | Replay first-person demonstrations with the controller in the loop. Check how refinement changes hand alignment. |
+
+<a id="evaluation"></a>
+
+### Simulation and evaluation
+
+| Project | Focus | What to inspect |
+| --- | --- | --- |
+| [**SIMPLE**](https://github.com/physical-superintelligence-lab/SIMPLE)<br>[`a5d08b3`](https://github.com/physical-superintelligence-lab/SIMPLE/tree/a5d08b3e65be777e7c11a78bc2476ddfd952eb23/examples) | Simulated transport | Start with the Psi-0 box-carrying example. Run the policy server and simulator separately. |
+| [**HumanoidDojo**](https://github.com/HumanoidDojo/HumanoidDojo-Benchmark)<br>[`4ff6e0e`](https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/tree/4ff6e0e9dda2a20cf4fe0cf493621d03de362947/benchmark) | Closed-loop evaluation | Compare policies on randomized scenes with a common evaluation interface. Record the scene seed. |
+
+<a id="hardware"></a>
+
+### Robot ports and deployment
+
+| Project | Focus | What to inspect |
+| --- | --- | --- |
+| [**SONIC-K1**](https://github.com/Kyk0/sonic-k1)<br>[`c586416`](https://github.com/Kyk0/sonic-k1/tree/c5864160ed476b2d72be88a53c9be02b19fbed9c/gear_sonic) | Booster K1 | Study a tracker trained from scratch on a smaller body. Compare the retargeted reference with the rollout. |
+| [**SONIC for A3**](https://github.com/AgibotTech/sonic_for_a3)<br>[`0311d71`](https://github.com/AgibotTech/sonic_for_a3/tree/0311d712e3d6febbafd58dcb8b09417e4b2a3bb1/checkpoints) | AgiBot A3 | Check the released policy formats against the authors’ real-robot teleoperation demo. |
+| [**SONIC-X2**](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2)<br>[`29066c7`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65/docs/x2) | AgiBot X2 | Compare the MuJoCo deployment path and hardware instructions for the same controller. |
+| [**OnboardMimic**](https://github.com/LambdaHumanoid/OnboardMimic)<br>[`426e3cc`](https://github.com/LambdaHumanoid/OnboardMimic/tree/426e3ccfbbaf5220a1ef4f557a58e54cc3b70259/onboardmimic) | G1 • Jetson | Inspect onboard inference, PICO teleoperation and recording. Separate control latency from network delay. |
+
+OpenLambda, EgoAlign and OnboardMimic are maintained by LambdaHumanoid.
+
+<a id="results"></a>
+
+## Results from the technical report
+
+All numbers below come from NVIDIA. Read the trial definition before comparing a new run.
+
+<p align="center">
+  <a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=41"><img src="assets/figures/real-world.png" alt="A G1 handling objects, navigating around obstacles and climbing steps in different environments" width="100%"></a><br>
+  <sub><a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=41">NVIDIA · Fig. 35</a> · Left to right, the same policy handles manipulation, navigation and terrain traversal.</sub>
+</p>
+
+| Task | Reported result | Evaluation protocol | Source |
+| --- | --- | --- | --- |
+| Motion tracking | 88.2% · 28.4 mm | 823 LAFAN1 segments up to 10 s. Only successful rollouts contribute to MPJPE-L. | [Tab. 2](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=37) |
+| Simulated navigation | 99.12% → 99.95% | 2,048 runs per condition, before and after GRPO. Post-training used 78 of the 109 scenes. | [Tab. 4](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=39) |
+| Real pickup | Table 94% · Floor 78% | 100 trials per task. Up to two autonomous retries after the first attempt. | [Tab. 7](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=42) |
+| Real stairs in the wild | 171/176 · 97.2% | 89/92 up and 82/84 down. Each attempt covers a whole flight in one go. | [Tab. 9](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf#page=43) |
+
+<a id="contribute"></a>
+
+## Contribute a reproduction
+
+Open an issue or pull request with the paper section or table, a commit link, a runnable command, the robot or simulator, and a result with its denominator. List any substituted data or weights. For a video-only demo, include the original recording and describe human intervention. We label demos separately.
+
+`Table / condition / commit / hardware / successes over trials / retry limit / failure cases`
+
+### Further reading
+
+- [GEAR-SONIC](https://nvlabs.github.io/GEAR-SONIC/) · The earlier tracking controller and its motion representation.
+- [SuperMimic](https://github.com/HybridRobotics/SuperMimic) · A different way to train a tracker using a differentiable world model.
+
+**Credits** · The project layout draws on [Awesome SuperMimic](https://github.com/miao-org/awesome-supermimic). The experiment notes draw on the audit approach in [Open Solved JEPA](https://github.com/vanwayplus/open_solved_jepa). Please cite the [original report](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) and the projects you use.
