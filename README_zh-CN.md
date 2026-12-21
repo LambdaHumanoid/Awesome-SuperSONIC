@@ -4,7 +4,7 @@
 
 ### 从动作跟踪到意图感知的全身控制
 
-[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Report v0](https://img.shields.io/badge/Report-v0-294D73?style=flat-square)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) [![Related projects](https://img.shields.io/badge/Related_projects-15-147368?style=flat-square)](#projects)
+[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Report v0](https://img.shields.io/badge/Report-v0-294D73?style=flat-square)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) [![Related projects](https://img.shields.io/badge/Related_projects-23-147368?style=flat-square)](#projects)
 
 追踪 NVIDIA SuperSONIC 在人形机器人领域的社区复现、对照实验与开源基线。
 
@@ -83,21 +83,37 @@ Zhengyi Luo, Jinhyung Park, Fernando Castañeda, Chenran Li, Qingwei Ben, Ye Yua
 
 <a id="projects"></a>
 
-## 相关开源项目（15）
+## 相关开源项目（23）
 
-[感知与运动 token](#perception) · [示范数据与移动操作](#manipulation) · [仿真与评测](#evaluation) · [本体适配与部署](#hardware)
+[控制器与扩展](#controllers) · [示范数据与移动操作](#manipulation) · [仿真与评测](#evaluation) · [本体适配与部署](#hardware)
 
-以下项目使用或扩展了前代 [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl)，可用于搭建局部实验，均未计入 SuperSONIC 直接复现。点击项目名下的短提交号可查看对应版本的源码。我们已核对项目公开材料，尚未独立复现实验。
+这里收录基于 [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) 的项目和可作对照的独立控制器。点击项目名下的短提交号可查看核对过的版本。我们尚未独立运行这些实验。
+
+<a id="controllers"></a>
+
+### 控制器与扩展
 
 <a id="perception"></a>
 
-### 感知与运动 token
+#### SONIC 扩展
 
 | 项目 | 方向 | 复现实验切入点 |
 | --- | --- | --- |
+| [**Anchor 1**](https://github.com/ArchonRobotics/anchor)<br>[`3295445`](https://github.com/ArchonRobotics/anchor/blob/329544575d65952e9825adc61dbc24b330531ed2/examples/offline_inference.py) | 稀疏目标 · G1 | 比较稀疏位姿指令和运动 token 两种输入下的手腕跟踪误差。策略权重仅限非商业用途。 |
 | [**Perceptive SONIC**](https://github.com/perceptive-sonic/Perceptive-SONIC)<br>[`a109ea3`](https://github.com/perceptive-sonic/Perceptive-SONIC/tree/a109ea3e78a2a226b6865d6c43da7b9cfa8c5312/policy) | 地形适应 · G1 | 冻结跟踪器，学习关节残差。比较使用高度扫描的教师策略和使用深度图的学生策略。 |
+| [**ViBe / ORCS**](https://github.com/lok-i/orcs)<br>[`5e2fbab`](https://github.com/lok-i/orcs/blob/5e2fbab94fe59e96336470ea97ab769fbf2d080b/readme.md) | 视觉适配 · LoRA | 对比冻结 SONIC 后，地形通行与躲避任务如何用 LoRA 适配跟踪器。 |
 | [**Depth Dodge**](https://github.com/nepyope/g1_sim_to_real)<br>[`0df547b`](https://github.com/nepyope/g1_sim_to_real/tree/0df547b86578dcc8633f490784a14033f0189690/training) | 视觉反应 · G1 | 用头部深度图训练时序适配器，测试躲球反应。仓库未提供最后一轮训练的检查点。 |
-| [**LeSONIC**](https://github.com/vitorcen/LeSONIC)<br>[`1e83de8`](https://github.com/vitorcen/LeSONIC/tree/1e83de8d9d0855d14bff0d475062cbb82ada494d/scripts) | 动作生成 · G1 | 从文本指令追踪到 GR00T 输出的 SONIC 运动 token，适合核对解码器接口。 |
+| [**Robo Residual**](https://github.com/Jiarui-Xie/robo_residual)<br>[`84dd629`](https://github.com/Jiarui-Xie/robo_residual/blob/84dd629bb4097778ed4fcda4dc0472e59a465281/examples/sonic_energy_efficient/train.py) | 能耗 · G1 | 固定行走速度，比较在 SONIC 解码器输出上叠加残差前后的能耗。 |
+| [**PMT**](https://github.com/Mondo-Robotics/PMT)<br>[`1a92390`](https://github.com/Mondo-Robotics/PMT/blob/1a92390077d329d22cbcdbf89c4a5c982003fbc8/motion_tracking_rl/networks/official_sonic_actor_critic.py) | 编码器微调 | 切换训练模式，核对哪些 SONIC 编码器的参数保持冻结。 |
+
+#### 替代控制器
+
+| 项目 | 方向 | 复现实验切入点 |
+| --- | --- | --- |
+| [**GRIT**](https://github.com/mrzuang/GRIT_teleop_deploy)<br>[`5660177`](https://github.com/mrzuang/GRIT_teleop_deploy/blob/5660177cf63f72803367d1e24eb7385a8cdc877c/sim2real/src/runtime/grit_policy.py) | 遥操作 · G1 | 在 MuJoCo 中追踪参考位姿如何输入 ONNX 策略。仓库仅提供部署实现。 |
+| [**MimicLite**](https://github.com/Roboparty/MimicLite)<br>[`8976240`](https://github.com/Roboparty/MimicLite/blob/897624097e9385f4a1112ee62f15f4497f07a66b/README.md) | 动作跟踪 · G1 | 按相同的 MuJoCo 评测流程，对比 MimicLite 与 SONIC 的根节点和局部关节误差。 |
+| [**ScaleBFM**](https://github.com/zengweishuai/ScaleBFM)<br>[`abd6f17`](https://github.com/zengweishuai/ScaleBFM/blob/abd6f17c02fe0baabc14709feb8d9ea4959aa621/ScaleTrack/scripts/pretrain/rsl_rl/train.py) | 预训练 · G1 | 查看 ScaleTrack 如何用重定向后的动作片段在 Isaac Lab 中预训练策略。 |
+| [**SuperMimic**](https://github.com/HybridRobotics/SuperMimic)<br>[`d654454`](https://github.com/HybridRobotics/SuperMimic/blob/d6544542d7fccca325658216f9fc786d1cb52931/src/supermimic/envs/world_model_env.py) | 世界模型 | 查看可微世界模型如何在跟踪器训练中推演机器人动作。 |
 
 <a id="manipulation"></a>
 
@@ -118,6 +134,7 @@ Zhengyi Luo, Jinhyung Park, Fernando Castañeda, Chenran Li, Qingwei Ben, Ye Yua
 | [**OMEGA-0**](https://github.com/gentlefress/OMEGA-0)<br>[`8530b91`](https://github.com/gentlefress/OMEGA-0/tree/8530b91021f756a073a609d12f103008acbf6718/src) | 行走与操作协同 | 查看视觉、语言和本体感觉如何映射到隐空间动作，让机器人边走边操作。 |
 | [**Zeta0**](https://github.com/chenyizhi123/Zeta0)<br>[`4c85e91`](https://github.com/chenyizhi123/Zeta0/tree/4c85e917584f9906e40afae916d320c0e479c60c/real) | 真机 · G1 + Revo2 | 沿着场景与身体状态预测，查看真机部署时如何把动作序列发给双手和身体。 |
 | [**EgoAlign**](https://github.com/LambdaHumanoid/EgoAlign)<br>[`ea459eb`](https://github.com/LambdaHumanoid/EgoAlign/tree/ea459ebcdf2ea068a886267ab5942c999c6a156b/egoalign) | 动作重定向 | 在控制器闭环中回放第一视角示范，观察优化前后双手的对齐误差。 |
+| [**LeSONIC**](https://github.com/vitorcen/LeSONIC)<br>[`1e83de8`](https://github.com/vitorcen/LeSONIC/tree/1e83de8d9d0855d14bff0d475062cbb82ada494d/scripts) | 动作生成 · G1 | 从文本指令追踪到 GR00T 输出的 SONIC 运动 token，适合核对解码器接口。 |
 
 <a id="evaluation"></a>
 
@@ -170,6 +187,5 @@ OpenLambda、EgoAlign 和 OnboardMimic 由本索引的维护方 LambdaHumanoid �
 ### 延伸阅读
 
 - [GEAR-SONIC](https://nvlabs.github.io/GEAR-SONIC/) · 前代全身运动跟踪控制器及其动作表示。
-- [SuperMimic](https://github.com/HybridRobotics/SuperMimic) · 通过可微世界模型训练跟踪器的另一条路线。
 
 **致谢** · 项目分类参考 [Awesome SuperMimic](https://github.com/miao-org/awesome-supermimic)，复现实验的核查方式借鉴 [Open Solved JEPA](https://github.com/vanwayplus/open_solved_jepa)。研究中请引用[原始技术报告](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf)和实际使用的项目。
