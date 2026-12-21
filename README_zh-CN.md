@@ -101,18 +101,18 @@ Zhengyi Luo, Jinhyung Park, Fernando Castañeda, Chenran Li, Qingwei Ben, Ye Yua
 
 | 项目 | 方向 | 复现实验切入点 |
 | --- | --- | --- |
-| [**Anchor 1**](https://github.com/ArchonRobotics/anchor)<br>[`3295445`](https://github.com/ArchonRobotics/anchor/blob/329544575d65952e9825adc61dbc24b330531ed2/examples/offline_inference.py) | 稀疏目标 · G1 | 比较稀疏位姿指令和运动 token 两种输入下的手腕跟踪误差。策略权重仅限非商业用途。 |
-| [**ViBe / ORCS**](https://github.com/lok-i/orcs)<br>[`5e2fbab`](https://github.com/lok-i/orcs/blob/5e2fbab94fe59e96336470ea97ab769fbf2d080b/readme.md) | 视觉适配 · LoRA | 对比冻结 SONIC 后，地形通行与躲避任务如何用 LoRA 适配跟踪器。 |
 | [**PMT**](https://github.com/Mondo-Robotics/PMT)<br>[`1a92390`](https://github.com/Mondo-Robotics/PMT/blob/1a92390077d329d22cbcdbf89c4a5c982003fbc8/motion_tracking_rl/networks/official_sonic_actor_critic.py) | 编码器微调 | 切换训练模式，核对哪些 SONIC 编码器的参数保持冻结。 |
+| [**ViBe / ORCS**](https://github.com/lok-i/orcs)<br>[`5e2fbab`](https://github.com/lok-i/orcs/blob/5e2fbab94fe59e96336470ea97ab769fbf2d080b/readme.md) | 视觉适配 · LoRA | 对比冻结 SONIC 后，地形通行与躲避任务如何用 LoRA 适配跟踪器。 |
+| [**Anchor 1**](https://github.com/ArchonRobotics/anchor)<br>[`3295445`](https://github.com/ArchonRobotics/anchor/blob/329544575d65952e9825adc61dbc24b330531ed2/examples/offline_inference.py) | 稀疏目标 · G1 | 比较稀疏位姿指令和运动 token 两种输入下的手腕跟踪误差。策略权重仅限非商业用途。 |
 
 #### 替代控制器
 
 | 项目 | 方向 | 复现实验切入点 |
 | --- | --- | --- |
-| [**GRIT**](https://github.com/mrzuang/GRIT_teleop_deploy)<br>[`5660177`](https://github.com/mrzuang/GRIT_teleop_deploy/blob/5660177cf63f72803367d1e24eb7385a8cdc877c/sim2real/src/runtime/grit_policy.py) | 遥操作 · G1 | 在 MuJoCo 中追踪参考位姿如何输入 ONNX 策略。仓库仅提供部署实现。 |
-| [**MimicLite**](https://github.com/Roboparty/MimicLite)<br>[`8976240`](https://github.com/Roboparty/MimicLite/blob/897624097e9385f4a1112ee62f15f4497f07a66b/README.md) | 动作跟踪 · G1 | 按相同的 MuJoCo 评测流程，对比 MimicLite 与 SONIC 的根节点和局部关节误差。 |
-| [**ScaleBFM**](https://github.com/zengweishuai/ScaleBFM)<br>[`abd6f17`](https://github.com/zengweishuai/ScaleBFM/blob/abd6f17c02fe0baabc14709feb8d9ea4959aa621/ScaleTrack/scripts/pretrain/rsl_rl/train.py) | 预训练 · G1 | 查看 ScaleTrack 如何用重定向后的动作片段在 Isaac Lab 中预训练策略。 |
 | [**SuperMimic**](https://github.com/HybridRobotics/SuperMimic)<br>[`d654454`](https://github.com/HybridRobotics/SuperMimic/blob/d6544542d7fccca325658216f9fc786d1cb52931/src/supermimic/envs/world_model_env.py) | 世界模型 | 查看可微世界模型如何在跟踪器训练中推演机器人动作。 |
+| [**ScaleBFM**](https://github.com/zengweishuai/ScaleBFM)<br>[`abd6f17`](https://github.com/zengweishuai/ScaleBFM/blob/abd6f17c02fe0baabc14709feb8d9ea4959aa621/ScaleTrack/scripts/pretrain/rsl_rl/train.py) | 预训练 · G1 | 查看 ScaleTrack 如何用重定向后的动作片段在 Isaac Lab 中预训练策略。 |
+| [**MimicLite**](https://github.com/Roboparty/MimicLite)<br>[`8976240`](https://github.com/Roboparty/MimicLite/blob/897624097e9385f4a1112ee62f15f4497f07a66b/README.md) | 动作跟踪 · G1 | 按相同的 MuJoCo 评测流程，对比 MimicLite 与 SONIC 的根节点和局部关节误差。 |
+| [**GRIT**](https://github.com/mrzuang/GRIT_teleop_deploy)<br>[`5660177`](https://github.com/mrzuang/GRIT_teleop_deploy/blob/5660177cf63f72803367d1e24eb7385a8cdc877c/sim2real/src/runtime/grit_policy.py) | 遥操作 · G1 | 在 MuJoCo 中追踪参考位姿如何输入 ONNX 策略。仓库仅提供部署实现。 |
 
 <a id="manipulation"></a>
 
@@ -142,8 +142,8 @@ Zhengyi Luo, Jinhyung Park, Fernando Castañeda, Chenran Li, Qingwei Ben, Ye Yua
 | --- | --- | --- |
 | [**SIMPLE**](https://github.com/physical-superintelligence-lab/SIMPLE)<br>[`a5d08b3`](https://github.com/physical-superintelligence-lab/SIMPLE/tree/a5d08b3e65be777e7c11a78bc2476ddfd952eb23/examples) | 仿真搬运 | 从 Psi-0 搬箱任务入手，分别运行策略服务和仿真客户端。 |
 | [**HumanoidDojo**](https://github.com/HumanoidDojo/HumanoidDojo-Benchmark)<br>[`4ff6e0e`](https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/tree/4ff6e0e9dda2a20cf4fe0cf493621d03de362947/benchmark) | 闭环评测 | 在统一接口下比较不同策略在随机场景中的表现，记录场景种子。 |
-| [**LocoMan**](https://github.com/LocoManBench/LocoMan)<br>[`6eb3f66`](https://github.com/LocoManBench/LocoMan/blob/6eb3f666992978ed4158fe49e01f87dd30ae298c/eval/sync_eval_mujoco/sonic.py) | 移动操作 · MuJoCo | 从 LocoMan-Base 的搬运任务入手，追踪每个控制步的状态历史如何输入 SONIC v1.1 解码器。 |
 | [**HUMANO**](https://github.com/Symbiosis-Robotics/HUMANO)<br>[`e1017f5`](https://github.com/Symbiosis-Robotics/HUMANO/blob/e1017f560b9639d59bf56ab0e625257290f3e276/src/humano/envs/sonic_loco_manip.py) | 泛化评测 · G1 | 固定初始状态，对比同一策略在 HUMANO 和 HUMANO-Plus 上的任务成功率。 |
+| [**LocoMan**](https://github.com/LocoManBench/LocoMan)<br>[`6eb3f66`](https://github.com/LocoManBench/LocoMan/blob/6eb3f666992978ed4158fe49e01f87dd30ae298c/eval/sync_eval_mujoco/sonic.py) | 移动操作 · MuJoCo | 从 LocoMan-Base 的搬运任务入手，追踪每个控制步的状态历史如何输入 SONIC v1.1 解码器。 |
 
 <a id="hardware"></a>
 
@@ -151,10 +151,10 @@ Zhengyi Luo, Jinhyung Park, Fernando Castañeda, Chenran Li, Qingwei Ben, Ye Yua
 
 | 项目 | 方向 | 复现实验切入点 |
 | --- | --- | --- |
-| [**SONIC-K1**](https://github.com/Kyk0/sonic-k1)<br>[`c586416`](https://github.com/Kyk0/sonic-k1/tree/c5864160ed476b2d72be88a53c9be02b19fbed9c/gear_sonic) | Booster K1 | 在小型本体上从头训练跟踪器，对照重定向参考动作和实际执行轨迹。 |
 | [**SONIC for A3**](https://github.com/AgibotTech/sonic_for_a3)<br>[`0311d71`](https://github.com/AgibotTech/sonic_for_a3/tree/0311d712e3d6febbafd58dcb8b09417e4b2a3bb1/checkpoints) | 智元 A3 | 对照作者的真机遥操作演示，核对不同格式的策略权重与部署条件。 |
-| [**SONIC-X2**](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2)<br>[`29066c7`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65/docs/x2) | 智元 X2 | 对照同一控制器在 MuJoCo 和实机上的部署流程。 |
 | [**OnboardMimic**](https://github.com/LambdaHumanoid/OnboardMimic)<br>[`426e3cc`](https://github.com/LambdaHumanoid/OnboardMimic/tree/426e3ccfbbaf5220a1ef4f557a58e54cc3b70259/onboardmimic) | G1 · Jetson | 查看板载推理、PICO 遥操作与录制流程，区分控制延迟和网络延迟。 |
+| [**SONIC-K1**](https://github.com/Kyk0/sonic-k1)<br>[`c586416`](https://github.com/Kyk0/sonic-k1/tree/c5864160ed476b2d72be88a53c9be02b19fbed9c/gear_sonic) | Booster K1 | 在小型本体上从头训练跟踪器，对照重定向参考动作和实际执行轨迹。 |
+| [**SONIC-X2**](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2)<br>[`29066c7`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65/docs/x2) | 智元 X2 | 对照同一控制器在 MuJoCo 和实机上的部署流程。 |
 
 OpenLambda、EgoAlign 和 OnboardMimic 由本索引的维护方 LambdaHumanoid 开发。
 

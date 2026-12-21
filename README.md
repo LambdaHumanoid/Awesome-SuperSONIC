@@ -101,18 +101,18 @@ These projects build on [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyCo
 
 | Project | Focus | What to inspect |
 | --- | --- | --- |
-| [**Anchor 1**](https://github.com/ArchonRobotics/anchor)<br>[`3295445`](https://github.com/ArchonRobotics/anchor/blob/329544575d65952e9825adc61dbc24b330531ed2/examples/offline_inference.py) | Sparse targets • G1 | Compare wrist tracking with sparse pose commands and motion tokens. The policy weights are for noncommercial use. |
-| [**ViBe / ORCS**](https://github.com/lok-i/orcs)<br>[`5e2fbab`](https://github.com/lok-i/orcs/blob/5e2fbab94fe59e96336470ea97ab769fbf2d080b/readme.md) | Vision • LoRA | Compare LoRA adaptations of a frozen SONIC tracker for terrain traversal and dodging. |
 | [**PMT**](https://github.com/Mondo-Robotics/PMT)<br>[`1a92390`](https://github.com/Mondo-Robotics/PMT/blob/1a92390077d329d22cbcdbf89c4a5c982003fbc8/motion_tracking_rl/networks/official_sonic_actor_critic.py) | Encoder tuning | Check which SONIC encoders stay frozen when switching between training modes. |
+| [**ViBe / ORCS**](https://github.com/lok-i/orcs)<br>[`5e2fbab`](https://github.com/lok-i/orcs/blob/5e2fbab94fe59e96336470ea97ab769fbf2d080b/readme.md) | Vision • LoRA | Compare LoRA adaptations of a frozen SONIC tracker for terrain traversal and dodging. |
+| [**Anchor 1**](https://github.com/ArchonRobotics/anchor)<br>[`3295445`](https://github.com/ArchonRobotics/anchor/blob/329544575d65952e9825adc61dbc24b330531ed2/examples/offline_inference.py) | Sparse targets • G1 | Compare wrist tracking with sparse pose commands and motion tokens. The policy weights are for noncommercial use. |
 
 #### Alternative controllers
 
 | Project | Focus | What to inspect |
 | --- | --- | --- |
-| [**GRIT**](https://github.com/mrzuang/GRIT_teleop_deploy)<br>[`5660177`](https://github.com/mrzuang/GRIT_teleop_deploy/blob/5660177cf63f72803367d1e24eb7385a8cdc877c/sim2real/src/runtime/grit_policy.py) | Teleoperation • G1 | Trace reference poses into the ONNX policy in MuJoCo. The release covers deployment only. |
-| [**MimicLite**](https://github.com/Roboparty/MimicLite)<br>[`8976240`](https://github.com/Roboparty/MimicLite/blob/897624097e9385f4a1112ee62f15f4497f07a66b/README.md) | Tracking • G1 | Compare root and local joint errors against SONIC under the same MuJoCo protocol. |
-| [**ScaleBFM**](https://github.com/zengweishuai/ScaleBFM)<br>[`abd6f17`](https://github.com/zengweishuai/ScaleBFM/blob/abd6f17c02fe0baabc14709feb8d9ea4959aa621/ScaleTrack/scripts/pretrain/rsl_rl/train.py) | Pretraining • G1 | Follow ScaleTrack from retargeted motion clips to policy pretraining in Isaac Lab. |
 | [**SuperMimic**](https://github.com/HybridRobotics/SuperMimic)<br>[`d654454`](https://github.com/HybridRobotics/SuperMimic/blob/d6544542d7fccca325658216f9fc786d1cb52931/src/supermimic/envs/world_model_env.py) | World model | Inspect how a differentiable world model rolls out motions during tracker training. |
+| [**ScaleBFM**](https://github.com/zengweishuai/ScaleBFM)<br>[`abd6f17`](https://github.com/zengweishuai/ScaleBFM/blob/abd6f17c02fe0baabc14709feb8d9ea4959aa621/ScaleTrack/scripts/pretrain/rsl_rl/train.py) | Pretraining • G1 | Follow ScaleTrack from retargeted motion clips to policy pretraining in Isaac Lab. |
+| [**MimicLite**](https://github.com/Roboparty/MimicLite)<br>[`8976240`](https://github.com/Roboparty/MimicLite/blob/897624097e9385f4a1112ee62f15f4497f07a66b/README.md) | Tracking • G1 | Compare root and local joint errors against SONIC under the same MuJoCo protocol. |
+| [**GRIT**](https://github.com/mrzuang/GRIT_teleop_deploy)<br>[`5660177`](https://github.com/mrzuang/GRIT_teleop_deploy/blob/5660177cf63f72803367d1e24eb7385a8cdc877c/sim2real/src/runtime/grit_policy.py) | Teleoperation • G1 | Trace reference poses into the ONNX policy in MuJoCo. The release covers deployment only. |
 
 <a id="manipulation"></a>
 
@@ -142,8 +142,8 @@ These projects build on [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyCo
 | --- | --- | --- |
 | [**SIMPLE**](https://github.com/physical-superintelligence-lab/SIMPLE)<br>[`a5d08b3`](https://github.com/physical-superintelligence-lab/SIMPLE/tree/a5d08b3e65be777e7c11a78bc2476ddfd952eb23/examples) | Simulated transport | Start with the Psi-0 box-carrying example. Run the policy server and simulator separately. |
 | [**HumanoidDojo**](https://github.com/HumanoidDojo/HumanoidDojo-Benchmark)<br>[`4ff6e0e`](https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/tree/4ff6e0e9dda2a20cf4fe0cf493621d03de362947/benchmark) | Closed-loop evaluation | Compare policies on randomized scenes with a common evaluation interface. Record the scene seed. |
-| [**LocoMan**](https://github.com/LocoManBench/LocoMan)<br>[`6eb3f66`](https://github.com/LocoManBench/LocoMan/blob/6eb3f666992978ed4158fe49e01f87dd30ae298c/eval/sync_eval_mujoco/sonic.py) | Loco-manipulation • MuJoCo | Start with a LocoMan-Base carrying task and trace how state history feeds the SONIC v1.1 decoder at each control step. |
 | [**HUMANO**](https://github.com/Symbiosis-Robotics/HUMANO)<br>[`e1017f5`](https://github.com/Symbiosis-Robotics/HUMANO/blob/e1017f560b9639d59bf56ab0e625257290f3e276/src/humano/envs/sonic_loco_manip.py) | Generalization • G1 | Use the fixed initial states for each suite to compare the same policy on HUMANO and HUMANO-Plus. |
+| [**LocoMan**](https://github.com/LocoManBench/LocoMan)<br>[`6eb3f66`](https://github.com/LocoManBench/LocoMan/blob/6eb3f666992978ed4158fe49e01f87dd30ae298c/eval/sync_eval_mujoco/sonic.py) | Loco-manipulation • MuJoCo | Start with a LocoMan-Base carrying task and trace how state history feeds the SONIC v1.1 decoder at each control step. |
 
 <a id="hardware"></a>
 
@@ -151,10 +151,10 @@ These projects build on [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyCo
 
 | Project | Focus | What to inspect |
 | --- | --- | --- |
-| [**SONIC-K1**](https://github.com/Kyk0/sonic-k1)<br>[`c586416`](https://github.com/Kyk0/sonic-k1/tree/c5864160ed476b2d72be88a53c9be02b19fbed9c/gear_sonic) | Booster K1 | Study a tracker trained from scratch on a smaller body. Compare the retargeted reference with the rollout. |
 | [**SONIC for A3**](https://github.com/AgibotTech/sonic_for_a3)<br>[`0311d71`](https://github.com/AgibotTech/sonic_for_a3/tree/0311d712e3d6febbafd58dcb8b09417e4b2a3bb1/checkpoints) | AgiBot A3 | Check the released policy formats against the authors’ real-robot teleoperation demo. |
-| [**SONIC-X2**](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2)<br>[`29066c7`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65/docs/x2) | AgiBot X2 | Compare the MuJoCo deployment path and hardware instructions for the same controller. |
 | [**OnboardMimic**](https://github.com/LambdaHumanoid/OnboardMimic)<br>[`426e3cc`](https://github.com/LambdaHumanoid/OnboardMimic/tree/426e3ccfbbaf5220a1ef4f557a58e54cc3b70259/onboardmimic) | G1 • Jetson | Inspect onboard inference, PICO teleoperation and recording. Separate control latency from network delay. |
+| [**SONIC-K1**](https://github.com/Kyk0/sonic-k1)<br>[`c586416`](https://github.com/Kyk0/sonic-k1/tree/c5864160ed476b2d72be88a53c9be02b19fbed9c/gear_sonic) | Booster K1 | Study a tracker trained from scratch on a smaller body. Compare the retargeted reference with the rollout. |
+| [**SONIC-X2**](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2)<br>[`29066c7`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65/docs/x2) | AgiBot X2 | Compare the MuJoCo deployment path and hardware instructions for the same controller. |
 
 OpenLambda, EgoAlign and OnboardMimic are maintained by LambdaHumanoid.
 
