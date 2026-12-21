@@ -4,7 +4,7 @@
 
 ### 从动作跟踪到意图感知的全身控制
 
-[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Report v0](https://img.shields.io/badge/Report-v0-294D73?style=flat-square)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) [![Related projects](https://img.shields.io/badge/Related_projects-23-147368?style=flat-square)](#projects)
+[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Report v0](https://img.shields.io/badge/Report-v0-294D73?style=flat-square)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) [![Related projects](https://img.shields.io/badge/Related_projects-21-147368?style=flat-square)](#projects)
 
 追踪 NVIDIA SuperSONIC 在人形机器人领域的社区复现、对照实验与开源基线。
 
@@ -83,11 +83,13 @@ Zhengyi Luo, Jinhyung Park, Fernando Castañeda, Chenran Li, Qingwei Ben, Ye Yua
 
 <a id="projects"></a>
 
-## 相关开源项目（23）
+## 相关开源项目（21）
 
 [控制器与扩展](#controllers) · [示范数据与移动操作](#manipulation) · [仿真与评测](#evaluation) · [本体适配与部署](#hardware)
 
 这里收录基于 [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) 的项目和可作对照的独立控制器。点击项目名下的短提交号可查看核对过的版本。我们尚未独立运行这些实验。
+
+**收录标准** · 主要代码首次公开推送满 14 天后，仓库须达到 10 个 GitHub 星标。暂未达标的项目会在达到门槛后重新评估。
 
 <a id="controllers"></a>
 
@@ -100,10 +102,7 @@ Zhengyi Luo, Jinhyung Park, Fernando Castañeda, Chenran Li, Qingwei Ben, Ye Yua
 | 项目 | 方向 | 复现实验切入点 |
 | --- | --- | --- |
 | [**Anchor 1**](https://github.com/ArchonRobotics/anchor)<br>[`3295445`](https://github.com/ArchonRobotics/anchor/blob/329544575d65952e9825adc61dbc24b330531ed2/examples/offline_inference.py) | 稀疏目标 · G1 | 比较稀疏位姿指令和运动 token 两种输入下的手腕跟踪误差。策略权重仅限非商业用途。 |
-| [**Perceptive SONIC**](https://github.com/perceptive-sonic/Perceptive-SONIC)<br>[`a109ea3`](https://github.com/perceptive-sonic/Perceptive-SONIC/tree/a109ea3e78a2a226b6865d6c43da7b9cfa8c5312/policy) | 地形适应 · G1 | 冻结跟踪器，学习关节残差。比较使用高度扫描的教师策略和使用深度图的学生策略。 |
 | [**ViBe / ORCS**](https://github.com/lok-i/orcs)<br>[`5e2fbab`](https://github.com/lok-i/orcs/blob/5e2fbab94fe59e96336470ea97ab769fbf2d080b/readme.md) | 视觉适配 · LoRA | 对比冻结 SONIC 后，地形通行与躲避任务如何用 LoRA 适配跟踪器。 |
-| [**Depth Dodge**](https://github.com/nepyope/g1_sim_to_real)<br>[`0df547b`](https://github.com/nepyope/g1_sim_to_real/tree/0df547b86578dcc8633f490784a14033f0189690/training) | 视觉反应 · G1 | 用头部深度图训练时序适配器，测试躲球反应。仓库未提供最后一轮训练的检查点。 |
-| [**Robo Residual**](https://github.com/Jiarui-Xie/robo_residual)<br>[`84dd629`](https://github.com/Jiarui-Xie/robo_residual/blob/84dd629bb4097778ed4fcda4dc0472e59a465281/examples/sonic_energy_efficient/train.py) | 能耗 · G1 | 固定行走速度，比较在 SONIC 解码器输出上叠加残差前后的能耗。 |
 | [**PMT**](https://github.com/Mondo-Robotics/PMT)<br>[`1a92390`](https://github.com/Mondo-Robotics/PMT/blob/1a92390077d329d22cbcdbf89c4a5c982003fbc8/motion_tracking_rl/networks/official_sonic_actor_critic.py) | 编码器微调 | 切换训练模式，核对哪些 SONIC 编码器的参数保持冻结。 |
 
 #### 替代控制器
@@ -134,7 +133,6 @@ Zhengyi Luo, Jinhyung Park, Fernando Castañeda, Chenran Li, Qingwei Ben, Ye Yua
 | [**OMEGA-0**](https://github.com/gentlefress/OMEGA-0)<br>[`8530b91`](https://github.com/gentlefress/OMEGA-0/tree/8530b91021f756a073a609d12f103008acbf6718/src) | 行走与操作协同 | 查看视觉、语言和本体感觉如何映射到隐空间动作，让机器人边走边操作。 |
 | [**Zeta0**](https://github.com/chenyizhi123/Zeta0)<br>[`4c85e91`](https://github.com/chenyizhi123/Zeta0/tree/4c85e917584f9906e40afae916d320c0e479c60c/real) | 真机 · G1 + Revo2 | 沿着场景与身体状态预测，查看真机部署时如何把动作序列发给双手和身体。 |
 | [**EgoAlign**](https://github.com/LambdaHumanoid/EgoAlign)<br>[`ea459eb`](https://github.com/LambdaHumanoid/EgoAlign/tree/ea459ebcdf2ea068a886267ab5942c999c6a156b/egoalign) | 动作重定向 | 在控制器闭环中回放第一视角示范，观察优化前后双手的对齐误差。 |
-| [**LeSONIC**](https://github.com/vitorcen/LeSONIC)<br>[`1e83de8`](https://github.com/vitorcen/LeSONIC/tree/1e83de8d9d0855d14bff0d475062cbb82ada494d/scripts) | 动作生成 · G1 | 从文本指令追踪到 GR00T 输出的 SONIC 运动 token，适合核对解码器接口。 |
 
 <a id="evaluation"></a>
 
@@ -144,6 +142,8 @@ Zhengyi Luo, Jinhyung Park, Fernando Castañeda, Chenran Li, Qingwei Ben, Ye Yua
 | --- | --- | --- |
 | [**SIMPLE**](https://github.com/physical-superintelligence-lab/SIMPLE)<br>[`a5d08b3`](https://github.com/physical-superintelligence-lab/SIMPLE/tree/a5d08b3e65be777e7c11a78bc2476ddfd952eb23/examples) | 仿真搬运 | 从 Psi-0 搬箱任务入手，分别运行策略服务和仿真客户端。 |
 | [**HumanoidDojo**](https://github.com/HumanoidDojo/HumanoidDojo-Benchmark)<br>[`4ff6e0e`](https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/tree/4ff6e0e9dda2a20cf4fe0cf493621d03de362947/benchmark) | 闭环评测 | 在统一接口下比较不同策略在随机场景中的表现，记录场景种子。 |
+| [**LocoMan**](https://github.com/LocoManBench/LocoMan)<br>[`6eb3f66`](https://github.com/LocoManBench/LocoMan/blob/6eb3f666992978ed4158fe49e01f87dd30ae298c/eval/sync_eval_mujoco/sonic.py) | 移动操作 · MuJoCo | 从 LocoMan-Base 的搬运任务入手，追踪每个控制步的状态历史如何输入 SONIC v1.1 解码器。 |
+| [**HUMANO**](https://github.com/Symbiosis-Robotics/HUMANO)<br>[`e1017f5`](https://github.com/Symbiosis-Robotics/HUMANO/blob/e1017f560b9639d59bf56ab0e625257290f3e276/src/humano/envs/sonic_loco_manip.py) | 泛化评测 · G1 | 固定初始状态，对比同一策略在 HUMANO 和 HUMANO-Plus 上的任务成功率。 |
 
 <a id="hardware"></a>
 

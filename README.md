@@ -4,7 +4,7 @@
 
 ### From Motion Tracking to Intention-Aware Whole-Body Control
 
-[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Report v0](https://img.shields.io/badge/Report-v0-294D73?style=flat-square)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) [![Related projects](https://img.shields.io/badge/Related_projects-23-147368?style=flat-square)](#projects)
+[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Report v0](https://img.shields.io/badge/Report-v0-294D73?style=flat-square)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) [![Related projects](https://img.shields.io/badge/Related_projects-21-147368?style=flat-square)](#projects)
 
 Community reproductions, experiments and open baselines for NVIDIA SuperSONIC on humanoid robots.
 
@@ -83,11 +83,13 @@ How can one humanoid walk to a cabinet, open it and carry an object upstairs? In
 
 <a id="projects"></a>
 
-## Related open projects (23)
+## Related open projects (21)
 
 [Controllers and extensions](#controllers) · [Loco-manipulation](#manipulation) · [Evaluation](#evaluation) · [Robot ports](#hardware)
 
 These projects build on [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) or provide independent controllers for comparison. Each short commit ID links to the revision we inspected. We have not run these experiments.
+
+**Inclusion criteria** · Once the main implementation has been public for 14 days, a repository needs at least 10 GitHub stars to stay on the list. We reconsider projects when they reach that threshold.
 
 <a id="controllers"></a>
 
@@ -100,10 +102,7 @@ These projects build on [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyCo
 | Project | Focus | What to inspect |
 | --- | --- | --- |
 | [**Anchor 1**](https://github.com/ArchonRobotics/anchor)<br>[`3295445`](https://github.com/ArchonRobotics/anchor/blob/329544575d65952e9825adc61dbc24b330531ed2/examples/offline_inference.py) | Sparse targets • G1 | Compare wrist tracking with sparse pose commands and motion tokens. The policy weights are for noncommercial use. |
-| [**Perceptive SONIC**](https://github.com/perceptive-sonic/Perceptive-SONIC)<br>[`a109ea3`](https://github.com/perceptive-sonic/Perceptive-SONIC/tree/a109ea3e78a2a226b6865d6c43da7b9cfa8c5312/policy) | Terrain • G1 | Learn a residual on top of a frozen tracker. Compare a height-scan teacher with its depth student. |
 | [**ViBe / ORCS**](https://github.com/lok-i/orcs)<br>[`5e2fbab`](https://github.com/lok-i/orcs/blob/5e2fbab94fe59e96336470ea97ab769fbf2d080b/readme.md) | Vision • LoRA | Compare LoRA adaptations of a frozen SONIC tracker for terrain traversal and dodging. |
-| [**Depth Dodge**](https://github.com/nepyope/g1_sim_to_real)<br>[`0df547b`](https://github.com/nepyope/g1_sim_to_real/tree/0df547b86578dcc8633f490784a14033f0189690/training) | Visual reaction • G1 | Test how a temporal adapter turns head-camera depth into a dodge. The final training checkpoint is missing. |
-| [**Robo Residual**](https://github.com/Jiarui-Xie/robo_residual)<br>[`84dd629`](https://github.com/Jiarui-Xie/robo_residual/blob/84dd629bb4097778ed4fcda4dc0472e59a465281/examples/sonic_energy_efficient/train.py) | Energy • G1 | Compare energy use at the same walking speed with and without the residual added to the SONIC decoder output. |
 | [**PMT**](https://github.com/Mondo-Robotics/PMT)<br>[`1a92390`](https://github.com/Mondo-Robotics/PMT/blob/1a92390077d329d22cbcdbf89c4a5c982003fbc8/motion_tracking_rl/networks/official_sonic_actor_critic.py) | Encoder tuning | Check which SONIC encoders stay frozen when switching between training modes. |
 
 #### Alternative controllers
@@ -134,7 +133,6 @@ These projects build on [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyCo
 | [**OMEGA-0**](https://github.com/gentlefress/OMEGA-0)<br>[`8530b91`](https://github.com/gentlefress/OMEGA-0/tree/8530b91021f756a073a609d12f103008acbf6718/src) | Concurrent control | Trace how vision, language and proprioception produce latent actions for walking while handling an object. |
 | [**Zeta0**](https://github.com/chenyizhi123/Zeta0)<br>[`4c85e91`](https://github.com/chenyizhi123/Zeta0/tree/4c85e917584f9906e40afae916d320c0e479c60c/real) | Real G1 • Revo2 | Follow scene and body prediction into a real G1 rollout. Check how action chunks reach the hands and body. |
 | [**EgoAlign**](https://github.com/LambdaHumanoid/EgoAlign)<br>[`ea459eb`](https://github.com/LambdaHumanoid/EgoAlign/tree/ea459ebcdf2ea068a886267ab5942c999c6a156b/egoalign) | Motion retargeting | Replay first-person demonstrations with the controller in the loop. Check how refinement changes hand alignment. |
-| [**LeSONIC**](https://github.com/vitorcen/LeSONIC)<br>[`1e83de8`](https://github.com/vitorcen/LeSONIC/tree/1e83de8d9d0855d14bff0d475062cbb82ada494d/scripts) | Token prediction • G1 | Trace a text prompt through GR00T to SONIC motion tokens. Useful for checking the decoder interface. |
 
 <a id="evaluation"></a>
 
@@ -144,6 +142,8 @@ These projects build on [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyCo
 | --- | --- | --- |
 | [**SIMPLE**](https://github.com/physical-superintelligence-lab/SIMPLE)<br>[`a5d08b3`](https://github.com/physical-superintelligence-lab/SIMPLE/tree/a5d08b3e65be777e7c11a78bc2476ddfd952eb23/examples) | Simulated transport | Start with the Psi-0 box-carrying example. Run the policy server and simulator separately. |
 | [**HumanoidDojo**](https://github.com/HumanoidDojo/HumanoidDojo-Benchmark)<br>[`4ff6e0e`](https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/tree/4ff6e0e9dda2a20cf4fe0cf493621d03de362947/benchmark) | Closed-loop evaluation | Compare policies on randomized scenes with a common evaluation interface. Record the scene seed. |
+| [**LocoMan**](https://github.com/LocoManBench/LocoMan)<br>[`6eb3f66`](https://github.com/LocoManBench/LocoMan/blob/6eb3f666992978ed4158fe49e01f87dd30ae298c/eval/sync_eval_mujoco/sonic.py) | Loco-manipulation • MuJoCo | Start with a LocoMan-Base carrying task and trace how state history feeds the SONIC v1.1 decoder at each control step. |
+| [**HUMANO**](https://github.com/Symbiosis-Robotics/HUMANO)<br>[`e1017f5`](https://github.com/Symbiosis-Robotics/HUMANO/blob/e1017f560b9639d59bf56ab0e625257290f3e276/src/humano/envs/sonic_loco_manip.py) | Generalization • G1 | Use the fixed initial states for each suite to compare the same policy on HUMANO and HUMANO-Plus. |
 
 <a id="hardware"></a>
 
