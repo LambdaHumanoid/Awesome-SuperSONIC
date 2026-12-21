@@ -24,6 +24,19 @@ English · [简体中文](README_zh-CN.md)
 
 <p align="center"><sub>Unitree G1 · Clips from <a href="https://nvlabs.github.io/SuperSONIC/#system-1">NVIDIA SuperSONIC</a> · Click a GIF for the full video · Independent index by <a href="https://github.com/LambdaHumanoid">LambdaHumanoid</a></sub></p>
 
+## Agentic Control with SuperSONIC
+
+Both agents use the same perceptive policy and whole-body controller. GPT-6 Astra sends commands through an API. Skydive selects a skill in the graphical interface and marks the target in the camera view.
+
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="https://research.nvidia.com/labs/gear/supersonic/videos/web/api-delivery-cc31f373711d96d6.mp4"><img src="assets/official/api-delivery.gif" width="100%" alt="Astra directs the G1 to pick up a remote from a bed"></a><br><b>GPT-6 Astra · API</b><br><sub>Multi-room delivery · 8 navigation segments, 5 deliveries · 7.5 min</sub></td>
+    <td width="50%" align="center"><a href="https://research.nvidia.com/labs/gear/supersonic/videos/web/gui-sort-e07adeb0bbf0c161.mp4"><img src="assets/official/gui-sort.gif" width="100%" alt="Skydive selects a toy on screen and the G1 picks it up"></a><br><b>Skydive · GUI</b><br><sub>Sorting · 6 objects in 3 categories · 7.7 min</sub></td>
+  </tr>
+</table>
+
+<p align="center"><sub><a href="https://nvlabs.github.io/SuperSONIC/#agentic">NVIDIA SuperSONIC</a> · Times show actual task duration. Click a GIF for the full video at 3× speed · <a href="https://github.com/LambdaHumanoid/Awesome-skydive-robotics">More Skydive demos</a></sub></p>
+
 ## What does the Intention Token add?
 
 Watch the drawer demo above. The G1 shifts its weight as it reaches forward, then keeps its hand on the handle as the drawer slides out. SuperSONIC gives its whole-body controller (System 0) two complementary signals.

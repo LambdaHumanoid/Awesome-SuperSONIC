@@ -24,6 +24,19 @@
 
 <p align="center"><sub>Unitree G1 · 演示片段来自 <a href="https://nvlabs.github.io/SuperSONIC/#system-1">NVIDIA SuperSONIC</a> · 点击动图观看完整视频 · <a href="https://github.com/LambdaHumanoid">LambdaHumanoid</a> 独立整理</sub></p>
 
+## 用智能体控制 SuperSONIC
+
+两个智能体共用同一套感知策略和全身控制器。GPT-6 Astra 通过 API 下达指令，Skydive 则在图形界面中选择技能，并在相机画面上标出目标。
+
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="https://research.nvidia.com/labs/gear/supersonic/videos/web/api-delivery-cc31f373711d96d6.mp4"><img src="assets/official/api-delivery.gif" width="100%" alt="Astra 指挥 G1 从床上拿起遥控器"></a><br><b>GPT-6 Astra · API</b><br><sub>跨房间配送 · 8 段导航，5 次配送 · 7.5 分钟</sub></td>
+    <td width="50%" align="center"><a href="https://research.nvidia.com/labs/gear/supersonic/videos/web/gui-sort-e07adeb0bbf0c161.mp4"><img src="assets/official/gui-sort.gif" width="100%" alt="Skydive 在界面中选中玩具，G1 弯腰捡起玩具"></a><br><b>Skydive · GUI</b><br><sub>物品分类 · 6 件物品，3 个类别 · 7.7 分钟</sub></td>
+  </tr>
+</table>
+
+<p align="center"><sub><a href="https://nvlabs.github.io/SuperSONIC/#agentic">NVIDIA SuperSONIC</a> · 上方标注为实际任务用时，点击动图观看 3 倍速完整视频 · <a href="https://github.com/LambdaHumanoid/Awesome-skydive-robotics">更多 Skydive 演示</a></sub></p>
+
 ## Intention Token 给全身控制带来了什么？
 
 看上方拉抽屉的演示。G1 伸手时要调整重心，拉开抽屉时，手还得沿着把手的轨迹移动。SuperSONIC 的全身控制器（System 0）用两种互补的信号来协调这些动作。
