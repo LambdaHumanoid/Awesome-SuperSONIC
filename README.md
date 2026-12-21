@@ -4,7 +4,7 @@
 
 ### From Motion Tracking to Intention-Aware Whole-Body Control
 
-[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Report v0](https://img.shields.io/badge/Report-v0-294D73?style=flat-square)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) [![Related projects](https://img.shields.io/badge/Related_projects-15-147368?style=flat-square)](#projects)
+[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Report v0](https://img.shields.io/badge/Report-v0-294D73?style=flat-square)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) [![Related projects](https://img.shields.io/badge/Related_projects-23-147368?style=flat-square)](#projects)
 
 Community reproductions, experiments and open baselines for NVIDIA SuperSONIC on humanoid robots.
 
@@ -83,21 +83,37 @@ How can one humanoid walk to a cabinet, open it and carry an object upstairs? In
 
 <a id="projects"></a>
 
-## Related open projects (15)
+## Related open projects (23)
 
-[Perception](#perception) · [Loco-manipulation](#manipulation) · [Evaluation](#evaluation) · [Robot ports](#hardware)
+[Controllers and extensions](#controllers) · [Loco-manipulation](#manipulation) · [Evaluation](#evaluation) · [Robot ports](#hardware)
 
-These projects use or extend the earlier [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) stack. They provide starting points for individual experiments. The short commit ID under each project links to the code we inspected. We inspected the repositories but have not run these experiments.
+These projects build on [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) or provide independent controllers for comparison. Each short commit ID links to the revision we inspected. We have not run these experiments.
+
+<a id="controllers"></a>
+
+### Controllers and extensions
 
 <a id="perception"></a>
 
-### Perception and motion tokens
+#### SONIC extensions
 
 | Project | Focus | What to inspect |
 | --- | --- | --- |
+| [**Anchor 1**](https://github.com/ArchonRobotics/anchor)<br>[`3295445`](https://github.com/ArchonRobotics/anchor/blob/329544575d65952e9825adc61dbc24b330531ed2/examples/offline_inference.py) | Sparse targets • G1 | Compare wrist tracking with sparse pose commands and motion tokens. The policy weights are for noncommercial use. |
 | [**Perceptive SONIC**](https://github.com/perceptive-sonic/Perceptive-SONIC)<br>[`a109ea3`](https://github.com/perceptive-sonic/Perceptive-SONIC/tree/a109ea3e78a2a226b6865d6c43da7b9cfa8c5312/policy) | Terrain • G1 | Learn a residual on top of a frozen tracker. Compare a height-scan teacher with its depth student. |
+| [**ViBe / ORCS**](https://github.com/lok-i/orcs)<br>[`5e2fbab`](https://github.com/lok-i/orcs/blob/5e2fbab94fe59e96336470ea97ab769fbf2d080b/readme.md) | Vision • LoRA | Compare LoRA adaptations of a frozen SONIC tracker for terrain traversal and dodging. |
 | [**Depth Dodge**](https://github.com/nepyope/g1_sim_to_real)<br>[`0df547b`](https://github.com/nepyope/g1_sim_to_real/tree/0df547b86578dcc8633f490784a14033f0189690/training) | Visual reaction • G1 | Test how a temporal adapter turns head-camera depth into a dodge. The final training checkpoint is missing. |
-| [**LeSONIC**](https://github.com/vitorcen/LeSONIC)<br>[`1e83de8`](https://github.com/vitorcen/LeSONIC/tree/1e83de8d9d0855d14bff0d475062cbb82ada494d/scripts) | Token prediction • G1 | Trace a text prompt through GR00T to SONIC motion tokens. Useful for checking the decoder interface. |
+| [**Robo Residual**](https://github.com/Jiarui-Xie/robo_residual)<br>[`84dd629`](https://github.com/Jiarui-Xie/robo_residual/blob/84dd629bb4097778ed4fcda4dc0472e59a465281/examples/sonic_energy_efficient/train.py) | Energy • G1 | Compare energy use at the same walking speed with and without the residual added to the SONIC decoder output. |
+| [**PMT**](https://github.com/Mondo-Robotics/PMT)<br>[`1a92390`](https://github.com/Mondo-Robotics/PMT/blob/1a92390077d329d22cbcdbf89c4a5c982003fbc8/motion_tracking_rl/networks/official_sonic_actor_critic.py) | Encoder tuning | Check which SONIC encoders stay frozen when switching between training modes. |
+
+#### Alternative controllers
+
+| Project | Focus | What to inspect |
+| --- | --- | --- |
+| [**GRIT**](https://github.com/mrzuang/GRIT_teleop_deploy)<br>[`5660177`](https://github.com/mrzuang/GRIT_teleop_deploy/blob/5660177cf63f72803367d1e24eb7385a8cdc877c/sim2real/src/runtime/grit_policy.py) | Teleoperation • G1 | Trace reference poses into the ONNX policy in MuJoCo. The release covers deployment only. |
+| [**MimicLite**](https://github.com/Roboparty/MimicLite)<br>[`8976240`](https://github.com/Roboparty/MimicLite/blob/897624097e9385f4a1112ee62f15f4497f07a66b/README.md) | Tracking • G1 | Compare root and local joint errors against SONIC under the same MuJoCo protocol. |
+| [**ScaleBFM**](https://github.com/zengweishuai/ScaleBFM)<br>[`abd6f17`](https://github.com/zengweishuai/ScaleBFM/blob/abd6f17c02fe0baabc14709feb8d9ea4959aa621/ScaleTrack/scripts/pretrain/rsl_rl/train.py) | Pretraining • G1 | Follow ScaleTrack from retargeted motion clips to policy pretraining in Isaac Lab. |
+| [**SuperMimic**](https://github.com/HybridRobotics/SuperMimic)<br>[`d654454`](https://github.com/HybridRobotics/SuperMimic/blob/d6544542d7fccca325658216f9fc786d1cb52931/src/supermimic/envs/world_model_env.py) | World model | Inspect how a differentiable world model rolls out motions during tracker training. |
 
 <a id="manipulation"></a>
 
@@ -118,6 +134,7 @@ These projects use or extend the earlier [GEAR-SONIC](https://github.com/NVlabs/
 | [**OMEGA-0**](https://github.com/gentlefress/OMEGA-0)<br>[`8530b91`](https://github.com/gentlefress/OMEGA-0/tree/8530b91021f756a073a609d12f103008acbf6718/src) | Concurrent control | Trace how vision, language and proprioception produce latent actions for walking while handling an object. |
 | [**Zeta0**](https://github.com/chenyizhi123/Zeta0)<br>[`4c85e91`](https://github.com/chenyizhi123/Zeta0/tree/4c85e917584f9906e40afae916d320c0e479c60c/real) | Real G1 • Revo2 | Follow scene and body prediction into a real G1 rollout. Check how action chunks reach the hands and body. |
 | [**EgoAlign**](https://github.com/LambdaHumanoid/EgoAlign)<br>[`ea459eb`](https://github.com/LambdaHumanoid/EgoAlign/tree/ea459ebcdf2ea068a886267ab5942c999c6a156b/egoalign) | Motion retargeting | Replay first-person demonstrations with the controller in the loop. Check how refinement changes hand alignment. |
+| [**LeSONIC**](https://github.com/vitorcen/LeSONIC)<br>[`1e83de8`](https://github.com/vitorcen/LeSONIC/tree/1e83de8d9d0855d14bff0d475062cbb82ada494d/scripts) | Token prediction • G1 | Trace a text prompt through GR00T to SONIC motion tokens. Useful for checking the decoder interface. |
 
 <a id="evaluation"></a>
 
@@ -170,6 +187,5 @@ Open an issue or pull request with the paper section or table, a commit link, a 
 ### Further reading
 
 - [GEAR-SONIC](https://nvlabs.github.io/GEAR-SONIC/) · The earlier tracking controller and its motion representation.
-- [SuperMimic](https://github.com/HybridRobotics/SuperMimic) · A different way to train a tracker using a differentiable world model.
 
 **Credits** · The project layout draws on [Awesome SuperMimic](https://github.com/miao-org/awesome-supermimic). The experiment notes draw on the audit approach in [Open Solved JEPA](https://github.com/vanwayplus/open_solved_jepa). Please cite the [original report](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) and the projects you use.
