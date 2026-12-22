@@ -4,7 +4,7 @@
 
 ### 从动作跟踪到意图感知的全身控制
 
-[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Report v0](https://img.shields.io/badge/Report-v0-294D73?style=flat-square)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) [![Related projects](https://img.shields.io/badge/Related_projects-21-147368?style=flat-square)](#projects)
+[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Report v0](https://img.shields.io/badge/Report-v0-294D73?style=flat-square)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) [![Related projects](https://img.shields.io/badge/Related_projects-23-147368?style=flat-square)](#projects)
 
 追踪 NVIDIA SuperSONIC 在人形机器人领域的社区复现、对照实验与开源基线。
 
@@ -96,13 +96,13 @@ Zhengyi Luo, Jinhyung Park, Fernando Castañeda, Chenran Li, Qingwei Ben, Ye Yua
 
 <a id="projects"></a>
 
-## 相关开源项目（21）
+## 相关开源项目（23）
 
 [控制器与扩展](#controllers) · [示范数据与移动操作](#manipulation) · [仿真与评测](#evaluation) · [本体适配与部署](#hardware)
 
 这里收录基于 [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) 的项目和可作对照的独立控制器。点击项目名下的短提交号可查看核对过的版本。我们尚未独立运行这些实验。
 
-**收录标准** · 主要代码首次公开推送满 14 天后，仓库须达到 10 个 GitHub 星标。暂未达标的项目会在达到门槛后重新评估。
+**收录标准** · 除 SONIC-K1 和 SONIC-X2 两个本体适配项目外，仓库须至少有 20 个 GitHub 星标。暂未达标的项目达到门槛后会重新评估。
 
 <a id="controllers"></a>
 
@@ -125,6 +125,7 @@ Zhengyi Luo, Jinhyung Park, Fernando Castañeda, Chenran Li, Qingwei Ben, Ye Yua
 | [**SuperMimic**](https://github.com/HybridRobotics/SuperMimic)<br>[`d654454`](https://github.com/HybridRobotics/SuperMimic/blob/d6544542d7fccca325658216f9fc786d1cb52931/src/supermimic/envs/world_model_env.py) | 世界模型 | 查看可微世界模型如何在跟踪器训练中推演机器人动作。 |
 | [**ScaleBFM**](https://github.com/zengweishuai/ScaleBFM)<br>[`abd6f17`](https://github.com/zengweishuai/ScaleBFM/blob/abd6f17c02fe0baabc14709feb8d9ea4959aa621/ScaleTrack/scripts/pretrain/rsl_rl/train.py) | 预训练 · G1 | 查看 ScaleTrack 如何用重定向后的动作片段在 Isaac Lab 中预训练策略。 |
 | [**MimicLite**](https://github.com/Roboparty/MimicLite)<br>[`8976240`](https://github.com/Roboparty/MimicLite/blob/897624097e9385f4a1112ee62f15f4497f07a66b/README.md) | 动作跟踪 · G1 | 按相同的 MuJoCo 评测流程，对比 MimicLite 与 SONIC 的根节点和局部关节误差。 |
+| [**InstantTrack**](https://github.com/Huy-Quang-Dao/instantTrack)<br>[`cf3dfd2`](https://github.com/Huy-Quang-Dao/instantTrack/blob/cf3dfd24312a7b9e27b463634d25581f8e51a85f/src/instanttrack/train.py) | 快速训练 · G1 | 使用相同的 40 段 LAFAN1 动作，对比 InstantTrack 与 SuperMimic 的训练用时和跟踪失败数。 |
 | [**GRIT**](https://github.com/mrzuang/GRIT_teleop_deploy)<br>[`5660177`](https://github.com/mrzuang/GRIT_teleop_deploy/blob/5660177cf63f72803367d1e24eb7385a8cdc877c/sim2real/src/runtime/grit_policy.py) | 遥操作 · G1 | 在 MuJoCo 中追踪参考位姿如何输入 ONNX 策略。仓库仅提供部署实现。 |
 
 <a id="manipulation"></a>
@@ -146,6 +147,7 @@ Zhengyi Luo, Jinhyung Park, Fernando Castañeda, Chenran Li, Qingwei Ben, Ye Yua
 | [**OMEGA-0**](https://github.com/gentlefress/OMEGA-0)<br>[`8530b91`](https://github.com/gentlefress/OMEGA-0/tree/8530b91021f756a073a609d12f103008acbf6718/src) | 行走与操作协同 | 查看视觉、语言和本体感觉如何映射到隐空间动作，让机器人边走边操作。 |
 | [**Zeta0**](https://github.com/chenyizhi123/Zeta0)<br>[`4c85e91`](https://github.com/chenyizhi123/Zeta0/tree/4c85e917584f9906e40afae916d320c0e479c60c/real) | 真机 · G1 + Revo2 | 沿着场景与身体状态预测，查看真机部署时如何把动作序列发给双手和身体。 |
 | [**EgoAlign**](https://github.com/LambdaHumanoid/EgoAlign)<br>[`ea459eb`](https://github.com/LambdaHumanoid/EgoAlign/tree/ea459ebcdf2ea068a886267ab5942c999c6a156b/egoalign) | 动作重定向 | 在控制器闭环中回放第一视角示范，观察优化前后双手的对齐误差。 |
+| [**ResMimic**](https://github.com/amazon-far/ResMimic)<br>[`fa20d98`](https://github.com/amazon-far/ResMimic/blob/fa20d98dbbf9b5b903db20435d90a4964bcf09d9/legged_gym/legged_gym/scripts/play_residual.py) | 残差学习 · G1 | 对比加入残差策略前后的物体搬运成功率，观察抓取和行走时的动作修正。 |
 
 <a id="evaluation"></a>
 
@@ -200,5 +202,9 @@ OpenLambda、EgoAlign 和 OnboardMimic 由本索引的维护方 LambdaHumanoid �
 ### 延伸阅读
 
 - [GEAR-SONIC](https://nvlabs.github.io/GEAR-SONIC/) · 前代全身运动跟踪控制器及其动作表示。
+- [PGMT](https://arxiv.org/abs/2609.08511) · 独立采样动作和地形，训练跟踪器适应复杂地面。
+- [Workhorse](https://arxiv.org/abs/2610.09117) · 视觉规划器从人类示范中学习预测躯干、双腕和双脚的目标位姿，供全身控制器跟踪。
+- [ULC](https://arxiv.org/abs/2507.06905) · 用同一策略协调移动速度、身体高度、躯干旋转和双臂动作。
+- [InterHarness](https://arxiv.org/abs/2612.29980) · 合成人形机器人移动操作数据，评估手与物体穿模及搬运时物体悬空的问题。
 
 **致谢** · 项目分类参考 [Awesome SuperMimic](https://github.com/miao-org/awesome-supermimic)，复现实验的核查方式借鉴 [Open Solved JEPA](https://github.com/vanwayplus/open_solved_jepa)。研究中请引用[原始技术报告](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf)和实际使用的项目。
