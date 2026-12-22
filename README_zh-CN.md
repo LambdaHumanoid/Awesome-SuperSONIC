@@ -4,7 +4,7 @@
 
 ### 从动作跟踪到意图感知的全身控制
 
-[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Report v0](https://img.shields.io/badge/Report-v0-294D73?style=flat-square)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) [![Related projects](https://img.shields.io/badge/Related_projects-21-147368?style=flat-square)](#projects)
+[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Report v0](https://img.shields.io/badge/Report-v0-294D73?style=flat-square)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) [![Related projects](https://img.shields.io/badge/Related_projects-23-147368?style=flat-square)](#projects)
 
 追踪 NVIDIA SuperSONIC 在人形机器人领域的社区复现、对照实验与开源基线。
 
@@ -96,13 +96,13 @@ Zhengyi Luo, Jinhyung Park, Fernando Castañeda, Chenran Li, Qingwei Ben, Ye Yua
 
 <a id="projects"></a>
 
-## 相关开源项目（21）
+## 相关开源项目（23）
 
 [控制器与扩展](#controllers) · [示范数据与移动操作](#manipulation) · [仿真与评测](#evaluation) · [本体适配与部署](#hardware)
 
 这里收录基于 [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) 的项目和可作对照的独立控制器。点击项目名下的短提交号可查看核对过的版本。我们尚未独立运行这些实验。
 
-**收录标准** · 本清单仅收录至少有 20 个 GitHub 星标的仓库。暂未达标的项目达到门槛后会重新评估。
+**收录标准** · 除 SONIC-K1 和 SONIC-X2 两个本体适配项目外，仓库须至少有 20 个 GitHub 星标。暂未达标的项目达到门槛后会重新评估。
 
 <a id="controllers"></a>
 
@@ -168,6 +168,8 @@ Zhengyi Luo, Jinhyung Park, Fernando Castañeda, Chenran Li, Qingwei Ben, Ye Yua
 | --- | --- | --- |
 | [**SONIC for A3**](https://github.com/AgibotTech/sonic_for_a3)<br>[`0311d71`](https://github.com/AgibotTech/sonic_for_a3/tree/0311d712e3d6febbafd58dcb8b09417e4b2a3bb1/checkpoints) | 智元 A3 | 对照作者的真机遥操作演示，核对不同格式的策略权重与部署条件。 |
 | [**OnboardMimic**](https://github.com/LambdaHumanoid/OnboardMimic)<br>[`426e3cc`](https://github.com/LambdaHumanoid/OnboardMimic/tree/426e3ccfbbaf5220a1ef4f557a58e54cc3b70259/onboardmimic) | G1 · Jetson | 查看板载推理、PICO 遥操作与录制流程，区分控制延迟和网络延迟。 |
+| [**SONIC-K1**](https://github.com/Kyk0/sonic-k1)<br>[`c586416`](https://github.com/Kyk0/sonic-k1/tree/c5864160ed476b2d72be88a53c9be02b19fbed9c/gear_sonic) | Booster K1 | 在小型本体上从头训练跟踪器，对照重定向参考动作和实际执行轨迹。 |
+| [**SONIC-X2**](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2)<br>[`29066c7`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65/docs/x2) | 智元 X2 | 对照同一控制器在 MuJoCo 和实机上的部署流程。 |
 
 OpenLambda、EgoAlign 和 OnboardMimic 由本索引的维护方 LambdaHumanoid 开发。
 

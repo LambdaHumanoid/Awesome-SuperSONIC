@@ -4,7 +4,7 @@
 
 ### From Motion Tracking to Intention-Aware Whole-Body Control
 
-[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Report v0](https://img.shields.io/badge/Report-v0-294D73?style=flat-square)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) [![Related projects](https://img.shields.io/badge/Related_projects-21-147368?style=flat-square)](#projects)
+[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome) [![Report v0](https://img.shields.io/badge/Report-v0-294D73?style=flat-square)](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) [![Related projects](https://img.shields.io/badge/Related_projects-23-147368?style=flat-square)](#projects)
 
 Community reproductions, experiments and open baselines for NVIDIA SuperSONIC on humanoid robots.
 
@@ -96,13 +96,13 @@ How can one humanoid walk to a cabinet, open it and carry an object upstairs? In
 
 <a id="projects"></a>
 
-## Related open projects (21)
+## Related open projects (23)
 
 [Controllers and extensions](#controllers) · [Loco-manipulation](#manipulation) · [Evaluation](#evaluation) · [Robot ports](#hardware)
 
 These projects build on [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) or provide independent controllers for comparison. Each short commit ID links to the revision we inspected. We have not run these experiments.
 
-**Inclusion criteria** · Repositories need at least 20 GitHub stars to appear on this list. We reconsider projects when they reach that threshold.
+**Inclusion criteria** · Repositories need at least 20 GitHub stars, with two exceptions for robot ports, SONIC-K1 and SONIC-X2. We reconsider other projects when they reach that threshold.
 
 <a id="controllers"></a>
 
@@ -168,6 +168,8 @@ These projects build on [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyCo
 | --- | --- | --- |
 | [**SONIC for A3**](https://github.com/AgibotTech/sonic_for_a3)<br>[`0311d71`](https://github.com/AgibotTech/sonic_for_a3/tree/0311d712e3d6febbafd58dcb8b09417e4b2a3bb1/checkpoints) | AgiBot A3 | Check the released policy formats against the authors’ real-robot teleoperation demo. |
 | [**OnboardMimic**](https://github.com/LambdaHumanoid/OnboardMimic)<br>[`426e3cc`](https://github.com/LambdaHumanoid/OnboardMimic/tree/426e3ccfbbaf5220a1ef4f557a58e54cc3b70259/onboardmimic) | G1 • Jetson | Inspect onboard inference, PICO teleoperation and recording. Separate control latency from network delay. |
+| [**SONIC-K1**](https://github.com/Kyk0/sonic-k1)<br>[`c586416`](https://github.com/Kyk0/sonic-k1/tree/c5864160ed476b2d72be88a53c9be02b19fbed9c/gear_sonic) | Booster K1 | Study a tracker trained from scratch on a smaller body. Compare the retargeted reference with the rollout. |
+| [**SONIC-X2**](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2)<br>[`29066c7`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65/docs/x2) | AgiBot X2 | Compare the MuJoCo deployment path and hardware instructions for the same controller. |
 
 OpenLambda, EgoAlign and OnboardMimic are maintained by LambdaHumanoid.
 
