@@ -102,7 +102,7 @@ How can one humanoid walk to a cabinet, open it and carry an object upstairs? In
 
 These projects build on [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) or provide independent controllers for comparison. Each short commit ID links to the revision we inspected. We have not run these experiments.
 
-**Inclusion criteria** · Once the main implementation has been public for 14 days, a repository needs at least 10 GitHub stars to stay on the list. We reconsider projects when they reach that threshold.
+**Inclusion criteria** · Repositories need at least 20 GitHub stars to appear on this list. We reconsider projects when they reach that threshold.
 
 <a id="controllers"></a>
 
@@ -125,6 +125,7 @@ These projects build on [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyCo
 | [**SuperMimic**](https://github.com/HybridRobotics/SuperMimic)<br>[`d654454`](https://github.com/HybridRobotics/SuperMimic/blob/d6544542d7fccca325658216f9fc786d1cb52931/src/supermimic/envs/world_model_env.py) | World model | Inspect how a differentiable world model rolls out motions during tracker training. |
 | [**ScaleBFM**](https://github.com/zengweishuai/ScaleBFM)<br>[`abd6f17`](https://github.com/zengweishuai/ScaleBFM/blob/abd6f17c02fe0baabc14709feb8d9ea4959aa621/ScaleTrack/scripts/pretrain/rsl_rl/train.py) | Pretraining • G1 | Follow ScaleTrack from retargeted motion clips to policy pretraining in Isaac Lab. |
 | [**MimicLite**](https://github.com/Roboparty/MimicLite)<br>[`8976240`](https://github.com/Roboparty/MimicLite/blob/897624097e9385f4a1112ee62f15f4497f07a66b/README.md) | Tracking • G1 | Compare root and local joint errors against SONIC under the same MuJoCo protocol. |
+| [**InstantTrack**](https://github.com/Huy-Quang-Dao/instantTrack)<br>[`cf3dfd2`](https://github.com/Huy-Quang-Dao/instantTrack/blob/cf3dfd24312a7b9e27b463634d25581f8e51a85f/src/instanttrack/train.py) | Training time • G1 | Compare training time and tracking failures against SuperMimic on the same 40 LAFAN1 clips. |
 | [**GRIT**](https://github.com/mrzuang/GRIT_teleop_deploy)<br>[`5660177`](https://github.com/mrzuang/GRIT_teleop_deploy/blob/5660177cf63f72803367d1e24eb7385a8cdc877c/sim2real/src/runtime/grit_policy.py) | Teleoperation • G1 | Trace reference poses into the ONNX policy in MuJoCo. The release covers deployment only. |
 
 <a id="manipulation"></a>
@@ -146,6 +147,7 @@ These projects build on [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyCo
 | [**OMEGA-0**](https://github.com/gentlefress/OMEGA-0)<br>[`8530b91`](https://github.com/gentlefress/OMEGA-0/tree/8530b91021f756a073a609d12f103008acbf6718/src) | Concurrent control | Trace how vision, language and proprioception produce latent actions for walking while handling an object. |
 | [**Zeta0**](https://github.com/chenyizhi123/Zeta0)<br>[`4c85e91`](https://github.com/chenyizhi123/Zeta0/tree/4c85e917584f9906e40afae916d320c0e479c60c/real) | Real G1 • Revo2 | Follow scene and body prediction into a real G1 rollout. Check how action chunks reach the hands and body. |
 | [**EgoAlign**](https://github.com/LambdaHumanoid/EgoAlign)<br>[`ea459eb`](https://github.com/LambdaHumanoid/EgoAlign/tree/ea459ebcdf2ea068a886267ab5942c999c6a156b/egoalign) | Motion retargeting | Replay first-person demonstrations with the controller in the loop. Check how refinement changes hand alignment. |
+| [**ResMimic**](https://github.com/amazon-far/ResMimic)<br>[`fa20d98`](https://github.com/amazon-far/ResMimic/blob/fa20d98dbbf9b5b903db20435d90a4964bcf09d9/legged_gym/legged_gym/scripts/play_residual.py) | Residual learning • G1 | Compare object transport success with and without the residual policy. Inspect corrections during grasping and walking. |
 
 <a id="evaluation"></a>
 
@@ -166,8 +168,6 @@ These projects build on [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyCo
 | --- | --- | --- |
 | [**SONIC for A3**](https://github.com/AgibotTech/sonic_for_a3)<br>[`0311d71`](https://github.com/AgibotTech/sonic_for_a3/tree/0311d712e3d6febbafd58dcb8b09417e4b2a3bb1/checkpoints) | AgiBot A3 | Check the released policy formats against the authors’ real-robot teleoperation demo. |
 | [**OnboardMimic**](https://github.com/LambdaHumanoid/OnboardMimic)<br>[`426e3cc`](https://github.com/LambdaHumanoid/OnboardMimic/tree/426e3ccfbbaf5220a1ef4f557a58e54cc3b70259/onboardmimic) | G1 • Jetson | Inspect onboard inference, PICO teleoperation and recording. Separate control latency from network delay. |
-| [**SONIC-K1**](https://github.com/Kyk0/sonic-k1)<br>[`c586416`](https://github.com/Kyk0/sonic-k1/tree/c5864160ed476b2d72be88a53c9be02b19fbed9c/gear_sonic) | Booster K1 | Study a tracker trained from scratch on a smaller body. Compare the retargeted reference with the rollout. |
-| [**SONIC-X2**](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2)<br>[`29066c7`](https://github.com/meetsitaram/GR00T-WholeBodyControl-X2/tree/29066c7ca41126ad5299f0515fbb01d9f982bb65/docs/x2) | AgiBot X2 | Compare the MuJoCo deployment path and hardware instructions for the same controller. |
 
 OpenLambda, EgoAlign and OnboardMimic are maintained by LambdaHumanoid.
 
@@ -200,5 +200,9 @@ Open an issue or pull request with the paper section or table, a commit link, a 
 ### Further reading
 
 - [GEAR-SONIC](https://nvlabs.github.io/GEAR-SONIC/) · The earlier tracking controller and its motion representation.
+- [PGMT](https://arxiv.org/abs/2609.08511) · Train a tracker to adapt to uneven ground by sampling motions and terrain independently.
+- [Workhorse](https://arxiv.org/abs/2610.09117) · A visual planner learns from human demonstrations to predict poses for the torso, wrists and feet.
+- [ULC](https://arxiv.org/abs/2507.06905) · One policy coordinates base velocity and height, torso rotation and both arms.
+- [InterHarness](https://arxiv.org/abs/2612.29980) · Evaluate synthetic manipulation motions by checking whether hands pass through objects or objects float during transport.
 
 **Credits** · The project layout draws on [Awesome SuperMimic](https://github.com/miao-org/awesome-supermimic). The experiment notes draw on the audit approach in [Open Solved JEPA](https://github.com/vanwayplus/open_solved_jepa). Please cite the [original report](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf) and the projects you use.
